@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İstanbul’da gezilecek yerleri kategoriye göre filtreleyin ve arayın.">
+  <title>Gezilecek Yerler | İstanbul Gezi Rehberi</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/places.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="36" height="36">
+        <span>İstanbul Rehberi</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menüyü aç">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="mekanlar.html" aria-current="page">Gezilecek Yerler</a></li>
+          <li><a class="nav-link" href="favoriler.html">Favorilerim <span class="fav-badge" id="favBadge">0</span></a></li>
+          <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Karanlık moda geç">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Gezilecek Yerler</h1>
+        <p>Mekanları arayın, kategoriye göre filtreleyin ve beğendiklerinizi favorilerinize ekleyin.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-label="Mekan listesi">
+      <form class="filter-bar" id="filterForm" role="search" aria-label="Mekan arama ve filtreleme">
+        <div class="filter-field filter-search">
+          <label for="searchInput">Ara</label>
+          <input type="search" id="searchInput" name="search" placeholder="Mekan adı veya ilçe yazın…" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="sortSelect">Sırala</label>
+          <select id="sortSelect" name="sort">
+            <option value="name-asc">İsim (A → Z)</option>
+            <option value="name-desc">İsim (Z → A)</option>
+            <option value="district">İlçeye göre</option>
+          </select>
+        </div>
+        <fieldset class="chip-group" id="categoryChips">
+          <legend>Kategori</legend>
+          <!-- Kategori butonları data.json'dan JavaScript ile oluşturulur -->
+        </fieldset>
+      </form>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="status" id="placesStatus" aria-live="polite"></div>
+      <div class="card-grid" id="placesGrid">
+        <!-- Kartlar JavaScript ile oluşturulur -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 İstanbul Gezi Rehberi · CEN303 Final Projesi</p>
+      <ul class="footer-links">
+        <li><a href="mekanlar.html">Gezilecek Yerler</a></li>
+        <li><a href="favoriler.html">Favorilerim</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

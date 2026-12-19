@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seçilen mekana ait açıklama, ziyaret süresi ve ipuçları.">
+  <title>Mekan Detayı | İstanbul Gezi Rehberi</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/detail.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="36" height="36">
+        <span>İstanbul Rehberi</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menüyü aç">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="mekanlar.html">Gezilecek Yerler</a></li>
+          <li><a class="nav-link" href="favoriler.html">Favorilerim <span class="fav-badge" id="favBadge">0</span></a></li>
+          <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Karanlık moda geç">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container">
+      <a class="text-link back-link" href="mekanlar.html">← Tüm mekanlara dön</a>
+      <div class="status" id="detailStatus" aria-live="polite"></div>
+      <article class="detail" id="placeDetail" hidden>
+        <img class="detail-image" id="detailImage" src="img/tarihi.svg" alt="">
+        <div class="detail-body">
+          <p class="badge" id="detailCategory"></p>
+          <h1 id="detailName"></h1>
+          <p class="detail-district" id="detailDistrict"></p>
+          <p id="detailDescription"></p>
+          <dl class="detail-facts">
+            <div><dt>Tahmini süre</dt><dd id="detailDuration"></dd></div>
+            <div><dt>Giriş</dt><dd id="detailFee"></dd></div>
+          </dl>
+          <aside class="detail-tip">
+            <h2>💡 İpucu</h2>
+            <p id="detailTip"></p>
+          </aside>
+          <div class="detail-actions">
+            <button class="btn btn-primary" id="detailFavButton" type="button">☆ Favorilere ekle</button>
+            <a class="btn btn-outline" id="detailMapLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">Haritada göster</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 İstanbul Gezi Rehberi · CEN303 Final Projesi</p>
+      <ul class="footer-links">
+        <li><a href="mekanlar.html">Gezilecek Yerler</a></li>
+        <li><a href="favoriler.html">Favorilerim</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
