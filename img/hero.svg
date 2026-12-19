@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gün batımında kubbe ve minarelerden oluşan İstanbul silüeti çizimi">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset=".55" stop-color="#c0566b"/><stop offset="1" stop-color="#f6b26b"/></linearGradient></defs>
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <circle cx="900" cy="300" r="90" fill="#ffd28a" opacity=".85"/>
+  <g fill="#1d1430">
+    <rect x="0" y="360" width="1200" height="140"/>
+    <path d="M200 360 a120 110 0 0 1 240 0z"/><path d="M260 300 a60 50 0 0 1 120 0z"/>
+    <rect x="150" y="180" width="14" height="180"/><path d="M147 180 l10 -50 l10 50z"/>
+    <rect x="476" y="180" width="14" height="180"/><path d="M473 180 l10 -50 l10 50z"/>
+    <path d="M620 360 a90 85 0 0 1 180 0z"/>
+    <rect x="590" y="220" width="12" height="140"/><path d="M587 220 l9 -40 l9 40z"/>
+    <rect x="818" y="220" width="12" height="140"/><path d="M815 220 l9 -40 l9 40z"/>
+    <rect x="980" y="250" width="50" height="110"/><path d="M975 250 l30 -60 l30 60z"/>
+  </g>
+  <rect y="430" width="1200" height="70" fill="#2b4a73" opacity=".9"/>
+</svg>
