@@ -1,7 +1,7 @@
 # İstanbul Gezi Rehberi
 
-- **Canlı site:** https://KULLANICIADI.github.io/istanbul-gezi-rehberi/ <!-- yayına aldıktan sonra güncelleyin -->
-- **GitHub deposu:** https://github.com/KULLANICIADI/istanbul-gezi-rehberi <!-- kendi deponuzun adresi -->
+- **Canlı site:** https://aahmeterenn.github.io/istanbul-gezi-rehberi/ 
+- **GitHub deposu:** https://github.com/aahmeterenn/istanbul-gezi-rehberi <!-- kendi deponuzun adresi -->
 
 CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya kütüphane kullanmadan, yalnızca **HTML, CSS ve JavaScript** ile hazırlanmış, çok sayfalı, duyarlı ve etkileşimli bir şehir gezi rehberi.
 
