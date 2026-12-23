@@ -14,7 +14,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 | Sayfa | Dosya | Açıklama |
 |---|---|---|
 | Ana Sayfa | `index.html` | Giriş bölümü, Open-Meteo API'sinden anlık hava durumu ve havaya göre öneri, öne çıkan 6 mekan, gezi ipuçları |
-| Gezilecek Yerler | `mekanlar.html` | 15 mekanın listesi; metinle arama, kategori filtresi, sıralama, favoriye ekleme |
+| Gezilecek Yerler | `mekanlar.html` | 22 mekanın listesi; metinle arama, kategori filtresi, sıralama, favoriye ekleme |
 | Mekan Detayı | `mekan.html?id=...` | Seçilen mekanın açıklaması, ziyaret süresi, giriş bilgisi, ipucu, OpenStreetMap bağlantısı |
 | Favorilerim | `favoriler.html` | localStorage'da saklanan favori mekanlar; tek tek çıkarma veya tümünü temizleme |
 | İletişim | `iletisim.html` | JavaScript ile doğrulanan iletişim formu; taslak otomatik kaydedilir |
@@ -98,7 +98,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 ## Kullanılan API ve kaynaklar
 
 - **[Open-Meteo](https://open-meteo.com/)**: ücretsiz, anahtar gerektirmeyen hava durumu API'si. İstanbul koordinatları için anlık sıcaklık, hissedilen sıcaklık, nem, rüzgâr ve hava kodu çekilir.
-- **`data/data.json`**: 15 mekan ve 5 kategoriden oluşan proje içi veri dosyası.
+- **`data/data.json`**: 22 mekan ve 5 kategoriden oluşan proje içi veri dosyası.
 - **Google Fonts**: Poppins yazı tipi.
 - **OpenStreetMap**: detay sayfasındaki "Haritada göster" bağlantısı.
 - Görseller (`img/*.svg`) proje için hazırlanmış basit vektör çizimlerdir; dışarıdan görsel kullanılmamıştır.
