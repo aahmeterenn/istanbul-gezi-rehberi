@@ -50,10 +50,18 @@
     </section>
 
     <section class="section container" aria-labelledby="weatherTitle">
-      <h2 id="weatherTitle">İstanbul'da hava şu an</h2>
+      <h2 id="weatherTitle">İstanbul'da hava durumu</h2>
       <p class="section-lead">Gezi planı yapmadan önce havaya göz atın. Veriler Open-Meteo'dan anlık olarak çekilir.</p>
       <div class="weather-card" id="weatherBox" aria-live="polite">
         <!-- Hava durumu JavaScript ile doldurulur -->
+      </div>
+
+      <div class="forecast" id="forecastBox" hidden>
+        <h3 id="forecastTitle">7 günlük tahmin</h3>
+        <p class="forecast-summary" id="forecastSummary"></p>
+        <ol class="forecast-list" aria-labelledby="forecastTitle" id="forecastList">
+          <!-- Günler JavaScript ile oluşturulur -->
+        </ol>
       </div>
     </section>
 

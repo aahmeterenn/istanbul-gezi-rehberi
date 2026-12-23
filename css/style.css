@@ -562,6 +562,100 @@ a {
   padding: 0;
 }
 
+/* 7 günlük tahmin: mobilde yatay kaydırılan şerit, masaüstünde 7 sütunlu Grid */
+.forecast {
+  margin-top: 1.5rem;
+}
+
+.forecast h3 {
+  font-size: 1.1rem;
+}
+
+.forecast-summary {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+.forecast-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(112px, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.75rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.forecast-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  scroll-snap-align: start;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  animation: fade-up 0.5s ease both;
+}
+
+.forecast-day:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow);
+}
+
+.forecast-day p {
+  margin: 0;
+}
+
+.forecast-name {
+  font-weight: 700;
+}
+
+.forecast-icon {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.forecast-desc,
+.forecast-rain {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.forecast-temp span {
+  color: var(--color-muted);
+}
+
+.forecast-day.is-rainy {
+  background-color: var(--color-bg);
+}
+
+.forecast-day.is-best {
+  border-color: var(--color-success);
+  box-shadow: 0 0 0 3px var(--color-success-bg);
+}
+
+.forecast-day .forecast-badge {
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-success);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dark .forecast-badge {
+  color: #17131f;
+}
+
 /* ---------- 9. İpuçları ---------- */
 .tips-grid {
   display: grid;
@@ -1001,6 +1095,12 @@ textarea:focus {
 
 /* Masaüstü: 992px ve üzeri */
 @media (min-width: 992px) {
+  .forecast-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(7, 1fr);
+    overflow-x: visible;
+  }
+
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
   }

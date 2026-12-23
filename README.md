@@ -7,13 +7,13 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 
 ## Sitenin amacı
 
-İstanbul'u ilk kez gezecek kişilerin görülmesi gereken yerleri kategoriye göre keşfetmesini, aramasını, beğendiklerini favorilere eklemesini ve gezi gününden önce anlık hava durumuna bakmasını sağlar.
+İstanbul'u ilk kez gezecek kişilerin görülmesi gereken yerleri kategoriye göre keşfetmesini, aramasını, beğendiklerini favorilere eklemesini ve gezi gününden önce anlık hava durumuna ve 7 günlük tahmine bakarak açık hava gezisi için en uygun günü seçmesini sağlar.
 
 ## Sayfalar
 
 | Sayfa | Dosya | Açıklama |
 |---|---|---|
-| Ana Sayfa | `index.html` | Giriş bölümü, Open-Meteo API'sinden anlık hava durumu ve havaya göre öneri, öne çıkan 6 mekan, gezi ipuçları |
+| Ana Sayfa | `index.html` | Giriş bölümü, Open-Meteo API'sinden anlık hava durumu, havaya göre öneri, "en iyi gün" vurgulu 7 günlük tahmin, öne çıkan 6 mekan, gezi ipuçları |
 | Gezilecek Yerler | `mekanlar.html` | 22 mekanın listesi; metinle arama, kategori filtresi, sıralama, favoriye ekleme |
 | Mekan Detayı | `mekan.html?id=...` | Seçilen mekanın açıklaması, ziyaret süresi, giriş bilgisi, ipucu, OpenStreetMap bağlantısı |
 | Favorilerim | `favoriler.html` | localStorage'da saklanan favori mekanlar; tek tek çıkarma veya tümünü temizleme |
@@ -25,7 +25,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 ├── index.html, mekanlar.html, mekan.html, favoriler.html, iletisim.html
 ├── css/style.css        → tek harici stil dosyası
 ├── js/common.js         → tüm sayfalarda ortak: tema, menü, fetch, favoriler, kart oluşturma
-├── js/home.js           → ana sayfa (hava durumu API + öne çıkanlar)
+├── js/home.js           → ana sayfa (anlık hava + 7 günlük tahmin API + öne çıkanlar)
 ├── js/places.js         → liste sayfası (arama, filtre, sıralama)
 ├── js/detail.js         → detay sayfası
 ├── js/favorites.js      → favoriler sayfası
@@ -42,7 +42,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|---|
 | En az 3 ayrı sayfa | 5 sayfa: `index.html`, `mekanlar.html`, `mekan.html`, `favoriler.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (ör. `index.html`, 30. satır); aktif sayfa `aria-current="page"` ile işaretli |
-| Anlamsal etiketler | `header` (`index.html` 19), `nav` (30), `main` (42), `section` (52), `article` (74), `footer` (94) |
+| Anlamsal etiketler | `header` (`index.html` 19), `nav` (30), `main` (42), `section` (52), `article` (82), `footer` (102) |
 | meta viewport | Tüm sayfalarda 5. satır |
 | Doğrulama nitelikli form | `iletisim.html` 60. satır: `required`, `minlength="3"` (63), `type="email"` (68), `minlength="20" maxlength="500"` (84) |
 | Anlamlı `alt` metni | `index.html` 44 (hero görseli); kart görsellerinin alt metni JS ile mekan adından üretilir (`js/common.js`, `createPlaceCard`) |
@@ -54,11 +54,11 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 | Tek harici stil dosyası | `css/style.css` (tüm sayfalar bunu kullanır) |
 | CSS değişkenleri (`:root`) | 8. satır; karanlık mod değişkenleri `.dark` 32. satır |
 | Flexbox | `.header-inner` 189, `.menu-toggle` 207, `.card`, `.footer-inner` vb. |
-| CSS Grid | `.card-grid` 385; ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
-| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 944, `(min-width: 768px)` 966, `(min-width: 992px)` 1003 |
+| CSS Grid | `.card-grid` 385, `.forecast-list` 579 (masaüstünde 7 sütun); ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
+| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 1038, `(min-width: 768px)` 1060, `(min-width: 992px)` 1097 |
 | Mobilde açılıp kapanan menü | `.main-nav.is-open` 266 (hamburger butonu `.menu-toggle` 207) |
-| Geçiş / animasyon | `transition` (ör. `.btn` 141), `@keyframes fade-up` 906, `spin`, `pop` |
-| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 150, `.nav-link:hover` 294, `input:focus` 633, `:focus-visible` 108 |
+| Geçiş / animasyon | `transition` (ör. `.btn` 141), `@keyframes fade-up` 1000, `spin`, `pop` |
+| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 150, `.nav-link:hover` 294, `input:focus` 727, `:focus-visible` 108 |
 | Hareket azaltma tercihi | `@media (prefers-reduced-motion: reduce)` |
 
 ### JavaScript: DOM ve olaylar
@@ -67,7 +67,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|---|
 | Harici .js, satır içi olay yok | `js/` klasörü; HTML'de hiç `onclick` vb. yok |
 | `addEventListener` ile en az 3 farklı olay | `click` (`js/common.js` 45, 66), `keydown` (`js/common.js` 74), `resize`, `DOMContentLoaded`, `input` (`js/places.js` 115, `js/contact.js` 125), `change` (`js/places.js` 121), `submit` (`js/places.js` 127, `js/contact.js` 142), `focusout` |
-| Diziden/JSON'dan `createElement` ile dinamik öğe | `createPlaceCard` (`js/common.js` 174); kategori butonları (`js/places.js` 73) |
+| Diziden/JSON'dan `createElement` ile dinamik öğe | `createPlaceCard` (`js/common.js` 214); kategori butonları (`js/places.js` 73); 7 günlük tahmin kartları (`createForecastItem`, `js/home.js` 115) |
 | Arama veya filtreleme | `getVisiblePlaces` (`js/places.js` 20): metin arama + kategori filtresi + sıralama |
 | `classList` ile görünüm değiştirme | Karanlık mod (`js/common.js` 46), mobil menü (67), aktif kategori, favori butonu, hatalı form alanı |
 
@@ -75,8 +75,8 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 
 | Gereksinim | Nerede |
 |---|---|
-| `fetch` + `async/await` | `loadGuideData` (`js/common.js` 91, `fetch` 94) → `data/data.json`; `loadWeather` (`js/home.js` 68, `fetch` 76) → Open-Meteo API |
-| Yükleniyor ve hata durumu | `showLoading` (`js/common.js` 109), `showError` (123, "Tekrar dene" butonlu); kullanım: `js/home.js` 82 |
+| `fetch` + `async/await` | `loadGuideData` (`js/common.js` 91, `fetch` 94) → `data/data.json`; `loadWeather` (`js/home.js` 188, `fetch` 197) → Open-Meteo API |
+| Yükleniyor ve hata durumu | `showLoading` (`js/common.js` 109), `showError` (123, "Tekrar dene" butonlu); kullanım: `js/home.js` 205 |
 | `localStorage` | Tema tercihi (`js/common.js` 47), favoriler (`js/common.js` 164), form taslağı (`js/contact.js` 63, 73) |
 
 ### JavaScript: form (`js/contact.js`)
@@ -97,7 +97,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 
 ## Kullanılan API ve kaynaklar
 
-- **[Open-Meteo](https://open-meteo.com/)**: ücretsiz, anahtar gerektirmeyen hava durumu API'si. İstanbul koordinatları için anlık sıcaklık, hissedilen sıcaklık, nem, rüzgâr ve hava kodu çekilir.
+- **[Open-Meteo](https://open-meteo.com/)**: ücretsiz, anahtar gerektirmeyen hava durumu API'si. İstanbul koordinatları için anlık sıcaklık, hissedilen sıcaklık, nem, rüzgâr ve hava kodu ile 7 günlük en yüksek/en düşük sıcaklık, hava kodu ve yağış olasılığı tek istekle çekilir. Yağış olasılığı %40'ın altındaki günler arasından en kurusu "En iyi gün" olarak işaretlenir (`findBestDay`, `js/home.js` 104).
 - **`data/data.json`**: 22 mekan ve 5 kategoriden oluşan proje içi veri dosyası.
 - **Google Fonts**: Poppins yazı tipi.
 - **OpenStreetMap**: detay sayfasındaki "Haritada göster" bağlantısı.
