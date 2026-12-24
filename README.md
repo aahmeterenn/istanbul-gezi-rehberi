@@ -31,7 +31,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 ├── js/favorites.js      → favoriler sayfası
 ├── js/contact.js        → iletişim formu doğrulaması
 ├── data/data.json       → mekan ve kategori verisi
-└── img/                 → mekan çizimleri (img/mekanlar/), ikonlar (icons.svg), ekran görüntüleri
+└── img/                 → mekan fotoğrafları (img/mekanlar/), ikonlar (icons.svg), ekran görüntüleri
 ```
 
 ## Tasarım ve animasyonlar
@@ -52,7 +52,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 | Anlamsal etiketler | `header` (`index.html` 19), `nav` (30), `main` (45), `section` (46), `article` (147), `footer` (168) |
 | meta viewport | Tüm sayfalarda 5. satır |
 | Doğrulama nitelikli form | `iletisim.html` 63. satır: `required`, `minlength="3"` (66), `type="email"` (71), `minlength="20" maxlength="500"` (87) |
-| Anlamlı `alt` metni | `index.html` 145 (vapur çizimi); kart görsellerinin alt metni JS ile mekan adından üretilir (`js/common.js` 270); satır içi Boğaz çizimi `role="img"` ve `aria-label` taşır (`index.html` 66) |
+| Anlamlı `alt` metni | `index.html` 145 (vapur çizimi); kart fotoğraflarının alt metni `data.json`'daki `imageAlt` alanından gelir (`js/common.js` 270); satır içi Boğaz çizimi `role="img"` ve `aria-label` taşır (`index.html` 66) |
 
 ### CSS (`css/style.css`)
 
@@ -60,13 +60,13 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|---|
 | Tek harici stil dosyası | `css/style.css` (tüm sayfalar bunu kullanır) |
 | CSS değişkenleri (`:root`) | 10. satır; koyu tema değişkenleri `.dark` 52. satır |
-| Flexbox | `.header-inner` 283, `.menu-toggle` 303, `.card` 649, `.footer-inner` 1280 vb. |
-| CSS Grid | `.card-grid` 643, `.weather-layout` 795, `.forecast-day` 880; ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
-| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 1438, `(min-width: 768px)` 1465, `(min-width: 992px)` 1501 |
+| Flexbox | `.header-inner` 283, `.menu-toggle` 303, `.card` 649, `.footer-inner` 1295 vb. |
+| CSS Grid | `.card-grid` 643, `.weather-layout` 796, `.forecast-day` 881; ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
+| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 1453, `(min-width: 768px)` 1480, `(min-width: 992px)` 1516 |
 | Mobilde açılıp kapanan menü | `.main-nav.is-open` 362 (hamburger butonu `.menu-toggle` 303) |
-| Geçiş / animasyon | `transition` (ör. `.btn` 222), vapurun Boğaz'ı geçişi `@keyframes ferry-cross` 1334, `heart-pop` 1358, `arch-open` 1370, tema geçişi `.theme-changing` 1410 |
-| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 234, `.nav-link:hover` 388, `input:focus` 1022, `:focus-visible` 188 |
-| Hareket azaltma tercihi | `@media (prefers-reduced-motion: reduce)` 1420 |
+| Geçiş / animasyon | `transition` (ör. `.btn` 222), vapurun Boğaz'ı geçişi `@keyframes ferry-cross` 1349, `heart-pop` 1373, `arch-open` 1385, tema geçişi `.theme-changing` 1425 |
+| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 234, `.nav-link:hover` 388, `input:focus` 1023, `:focus-visible` 188 |
+| Hareket azaltma tercihi | `@media (prefers-reduced-motion: reduce)` 1435 |
 
 ### JavaScript: DOM ve olaylar
 
@@ -108,7 +108,35 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 - **`data/data.json`**: 22 mekan ve 5 kategoriden oluşan proje içi veri dosyası.
 - **Google Fonts**: Sofia Sans (metin) ve Sofia Sans Extra Condensed (başlık) yazı tipleri.
 - **OpenStreetMap**: detay sayfasındaki "Haritada göster" bağlantısı.
-- Görseller (22 mekanın çizimi, vapur ve ikonlar) proje için hazırlanmış basit vektör çizimlerdir; dışarıdan görsel kullanılmamıştır.
+- **Wikimedia Commons**: 22 mekanın fotoğrafı. Hepsi özgür lisanslıdır; fotoğrafçı ve lisans aşağıdaki tabloda ve her mekanın detay sayfasında belirtilir. Fotoğraflar yalnızca küçültülüp sıkıştırılmıştır.
+- Boğaz sahnesi, vapur ve ikonlar proje için hazırlanmış vektör çizimlerdir.
+
+### Fotoğraf kaynakları
+
+| Mekan | Fotoğrafçı | Lisans |
+|---|---|---|
+| Ayasofya | [Kecags](<https://commons.wikimedia.org/wiki/File:Ayasofya_Manzaras%C4%B1.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Topkapı Sarayı | [Ray Swi-hymn](<https://commons.wikimedia.org/wiki/File:20180115_Topkapi_8175_(25290480587).jpg>) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| Sultanahmet Camii | [Rev Stan](<https://commons.wikimedia.org/wiki/File:Blue_Mosque_-_Istanbul.jpg>) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| Yerebatan Sarnıcı | [Diego Delso](<https://commons.wikimedia.org/wiki/File:Cisterna_Bas%C3%ADlica,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_73-75_HDR.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Galata Kulesi | [Ahmetyi1maz](<https://commons.wikimedia.org/wiki/File:Galata_2.11.2022.jpg>) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| Kapalıçarşı | [Mickey Mystique](<https://commons.wikimedia.org/wiki/File:Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul,_15.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Mısır Çarşısı | [Josef Moser](<https://commons.wikimedia.org/wiki/File:Istanbul_Basar_Yeni_Camii_Nov_2018_h.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Dolmabahçe Sarayı | [Mircea Ostoia](<https://commons.wikimedia.org/wiki/File:Dolmabahce_Palacemm.jpg>) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| İstanbul Arkeoloji Müzeleri | [Metuboy](<https://commons.wikimedia.org/wiki/File:Istanbularcheology.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Belgrad Ormanı | [Ali Tekay](<https://commons.wikimedia.org/wiki/File:500px_photo_(62776331).jpeg>) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| Emirgan Korusu | [Nevit Dilmen](<https://commons.wikimedia.org/wiki/File:Emirgan_04325.jpg>) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Gülhane Parkı | [Maurice Flesier](<https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Balat | [Antoloji](<https://commons.wikimedia.org/wiki/File:Balat_houses.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Kız Kulesi | [Jorge Franganillo](<https://commons.wikimedia.org/wiki/File:Istanbul_K%C4%B1z_Kulesi_(54511155871)_(cropped).jpg>) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| Kadıköy Çarşı | [Nevit](<https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y,_NevitDilmen_1.jpg>) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Rumeli Hisarı | [flowcomm](<https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_-_53686764072.jpg>) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| Süleymaniye Camii | [Jorge Franganillo](<https://commons.wikimedia.org/wiki/File:Istanbul_sunset_(54490714777).jpg>) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| Pierre Loti Tepesi | [Alena Belova for Exhibo](<https://commons.wikimedia.org/wiki/File:Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Ortaköy | [Moataz1997](<https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Büyükada | [Metuboy](<https://commons.wikimedia.org/wiki/File:BuyukadaMainSquare.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| İstanbul Modern | [Another Believer](<https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_611.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Sahaflar Çarşısı | [Janabaevazizbek](<https://commons.wikimedia.org/wiki/File:Be%C5%9Fir_bookstore_in_Sahaflar_%C3%87ar%C5%9F%C4%B1s%C4%B1_20250507.jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
 ## Yerelde çalıştırma
 
@@ -124,10 +152,14 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|
 | ![Masaüstü ana sayfa, koyu tema](img/ekran-goruntuleri/masaustu-ana-sayfa-koyu.jpg) |
 
+| Masaüstü – Öne çıkan yerler | Masaüstü – Mekan detayı |
+|---|---|
+| ![Fotoğraflı öne çıkan yerler](img/ekran-goruntuleri/masaustu-one-cikanlar.jpg) | ![Kız Kulesi detay sayfası](img/ekran-goruntuleri/masaustu-detay.jpg) |
+
 | Mobil – Gezilecek yerler | Mobil – Açık menü |
 |---|---|
 | ![Mobil mekan listesi](img/ekran-goruntuleri/mobil-mekanlar.jpg) | ![Mobilde açılan menü](img/ekran-goruntuleri/mobil-menu.jpg) |
 
 ## Yapay zekâ kullanımı beyanı
 
-Bu projede **Claude (Anthropic) yapay zekâ asistanından** yararlanılmıştır. Ödev dökümanındaki gereksinimler asistana verilmiş; asistan sayfa yapısını, `css/style.css` stil dosyasını, `js/` klasöründeki JavaScript dosyalarını, `data/data.json` verisini, `img/` klasöründeki SVG çizimleri ve bu README'nin ilk taslağını üretmiştir. Üretilen kod tarafımdan incelenmiş, tarayıcıda (masaüstü ve mobil görünüm) test edilmiş ve gerektiğinde düzenlenmiştir. Hazır şablon veya başka bir projeden kod kopyalanmamıştır.
+Bu projede **Claude (Anthropic) yapay zekâ asistanından** yararlanılmıştır. Ödev dökümanındaki gereksinimler asistana verilmiş; asistan sayfa yapısını, `css/style.css` stil dosyasını, `js/` klasöründeki JavaScript dosyalarını, `data/data.json` verisini, `img/` klasöründeki SVG çizimleri (mekan fotoğrafları Wikimedia Commons'tandır) ve bu README'nin ilk taslağını üretmiştir. Üretilen kod tarafımdan incelenmiş, tarayıcıda (masaüstü ve mobil görünüm) test edilmiş ve gerektiğinde düzenlenmiştir. Hazır şablon veya başka bir projeden kod kopyalanmamıştır.

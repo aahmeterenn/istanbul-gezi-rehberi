@@ -33,7 +33,14 @@
       "duration": "1-2 saat",
       "fee": "Ücretsiz",
       "tip": "Namaz vakitlerinde ziyaret kısıtlanabilir; sabah erken saatler daha sakindir.",
-      "image": "img/mekanlar/ayasofya.svg",
+      "image": "img/mekanlar/ayasofya.jpg",
+      "imageAlt": "Akşam ışıklarıyla aydınlanan Ayasofya ve minareleri",
+      "photo": {
+        "author": "Kecags",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ayasofya_Manzaras%C4%B1.jpg"
+      },
       "lat": 41.0086,
       "lng": 28.9802,
       "featured": true
@@ -48,7 +55,14 @@
       "duration": "3-4 saat",
       "fee": "Ücretli",
       "tip": "Harem bölümü ayrıca gezilir; rahat ayakkabı giyin, gezi uzun sürer.",
-      "image": "img/mekanlar/topkapi-sarayi.svg",
+      "image": "img/mekanlar/topkapi-sarayi.jpg",
+      "imageAlt": "Topkapı Sarayı'nda geniş saçaklı kapı ve önündeki ziyaretçiler",
+      "photo": {
+        "author": "Ray Swi-hymn",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:20180115_Topkapi_8175_(25290480587).jpg"
+      },
       "lat": 41.0115,
       "lng": 28.9834,
       "featured": true
@@ -63,7 +77,14 @@
       "duration": "30-45 dakika",
       "fee": "Ücretsiz",
       "tip": "Ziyaret sırasında uygun kıyafet giyilmesi beklenir; girişte örtü verilebilir.",
-      "image": "img/mekanlar/sultanahmet-camii.svg",
+      "image": "img/mekanlar/sultanahmet-camii.jpg",
+      "imageAlt": "Sultanahmet Camii'nin kubbeleri ve minareleri, arkada deniz",
+      "photo": {
+        "author": "Rev Stan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Blue_Mosque_-_Istanbul.jpg"
+      },
       "lat": 41.0054,
       "lng": 28.9768,
       "featured": true
@@ -78,7 +99,14 @@
       "duration": "30-60 dakika",
       "fee": "Ücretli",
       "tip": "Yaz aylarında kuyruk uzun olabilir; öğleden önce gitmeyi deneyin.",
-      "image": "img/mekanlar/yerebatan-sarnici.svg",
+      "image": "img/mekanlar/yerebatan-sarnici.jpg",
+      "imageAlt": "Yerebatan Sarnıcı'nda ışıklandırılmış sütun sıraları",
+      "photo": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cisterna_Bas%C3%ADlica,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_73-75_HDR.jpg"
+      },
       "lat": 41.0084,
       "lng": 28.9779,
       "featured": false
@@ -93,7 +121,14 @@
       "duration": "1 saat",
       "fee": "Ücretli",
       "tip": "Gün batımı saatleri çok kalabalık olur; manzara için açık havalı bir gün seçin.",
-      "image": "img/mekanlar/galata-kulesi.svg",
+      "image": "img/mekanlar/galata-kulesi.jpg",
+      "imageAlt": "Gece ışıklandırılmış Galata Kulesi, arkada Süleymaniye Camii",
+      "photo": {
+        "author": "Ahmetyi1maz",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Galata_2.11.2022.jpg"
+      },
       "lat": 41.0256,
       "lng": 28.9741,
       "featured": true
@@ -108,7 +143,14 @@
       "duration": "2-3 saat",
       "fee": "Ücretsiz",
       "tip": "Pazar günleri kapalıdır; alışverişte pazarlık yapmak olağandır.",
-      "image": "img/mekanlar/kapalicarsi.svg",
+      "image": "img/mekanlar/kapalicarsi.jpg",
+      "imageAlt": "Kapalıçarşı'nın süslemeli sarı kemerleri ve dükkanları",
+      "photo": {
+        "author": "Mickey Mystique",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul,_15.jpg"
+      },
       "lat": 41.0107,
       "lng": 28.968,
       "featured": true
@@ -123,7 +165,14 @@
       "duration": "1 saat",
       "fee": "Ücretsiz",
       "tip": "Eminönü iskelesine yakındır; çarşıdan sonra vapurla karşıya geçebilirsiniz.",
-      "image": "img/mekanlar/misir-carsisi.svg",
+      "image": "img/mekanlar/misir-carsisi.jpg",
+      "imageAlt": "Mısır Çarşısı'nın kemerli tavanı altında kalabalık",
+      "photo": {
+        "author": "Josef Moser",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Basar_Yeni_Camii_Nov_2018_h.jpg"
+      },
       "lat": 41.0166,
       "lng": 28.9706,
       "featured": false
@@ -138,7 +187,14 @@
       "duration": "2 saat",
       "fee": "Ücretli",
       "tip": "İç mekânda fotoğraf çekimi kısıtlı olabilir; bilet kuyruğu için erken gidin.",
-      "image": "img/mekanlar/dolmabahce-sarayi.svg",
+      "image": "img/mekanlar/dolmabahce-sarayi.jpg",
+      "imageAlt": "Dolmabahçe Sarayı'nın denize bakan beyaz cephesi",
+      "photo": {
+        "author": "Mircea Ostoia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dolmabahce_Palacemm.jpg"
+      },
       "lat": 41.0392,
       "lng": 29.0004,
       "featured": false
@@ -153,7 +209,14 @@
       "duration": "2-3 saat",
       "fee": "Ücretli",
       "tip": "Topkapı Sarayı ile aynı gün, Gülhane Parkı üzerinden yürüyerek gezilebilir.",
-      "image": "img/mekanlar/arkeoloji-muzeleri.svg",
+      "image": "img/mekanlar/arkeoloji-muzeleri.jpg",
+      "imageAlt": "İstanbul Arkeoloji Müzeleri'nin sütunlu giriş cephesi",
+      "photo": {
+        "author": "Metuboy",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbularcheology.jpg"
+      },
       "lat": 41.0117,
       "lng": 28.9813,
       "featured": false
@@ -168,7 +231,14 @@
       "duration": "Yarım gün",
       "fee": "Ücretsiz",
       "tip": "Hafta sonları kalabalıktır; yanınıza su ve atıştırmalık almayı unutmayın.",
-      "image": "img/mekanlar/belgrad-ormani.svg",
+      "image": "img/mekanlar/belgrad-ormani.jpg",
+      "imageAlt": "Belgrad Ormanı'nda ağaçların arasından geçen yol",
+      "photo": {
+        "author": "Ali Tekay",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(62776331).jpeg"
+      },
       "lat": 41.1784,
       "lng": 28.9858,
       "featured": false
@@ -183,7 +253,14 @@
       "duration": "2 saat",
       "fee": "Ücretsiz",
       "tip": "Laleler için en uygun zaman genellikle nisan ayıdır.",
-      "image": "img/mekanlar/emirgan-korusu.svg",
+      "image": "img/mekanlar/emirgan-korusu.jpg",
+      "imageAlt": "Emirgan Korusu'nda gölet, şelale ve ağaçlar",
+      "photo": {
+        "author": "Nevit Dilmen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Emirgan_04325.jpg"
+      },
       "lat": 41.1086,
       "lng": 29.0532,
       "featured": true
@@ -198,7 +275,14 @@
       "duration": "1 saat",
       "fee": "Ücretsiz",
       "tip": "Parkın en ucundaki çay bahçelerinden Boğaz'ın girişini görebilirsiniz.",
-      "image": "img/mekanlar/gulhane-parki.svg",
+      "image": "img/mekanlar/gulhane-parki.jpg",
+      "imageAlt": "Gülhane Parkı'nda ağaçların altında açmış laleler",
+      "photo": {
+        "author": "Maurice Flesier",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg"
+      },
       "lat": 41.0133,
       "lng": 28.9811,
       "featured": false
@@ -213,7 +297,14 @@
       "duration": "2-3 saat",
       "fee": "Ücretsiz",
       "tip": "Yokuşlar dik olabilir; Fener'den başlayıp Balat'a doğru yürümek kolaydır.",
-      "image": "img/mekanlar/balat.svg",
+      "image": "img/mekanlar/balat.jpg",
+      "imageAlt": "Balat'ta yan yana sıralanan renkli cumbalı evler",
+      "photo": {
+        "author": "Antoloji",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Balat_houses.jpg"
+      },
       "lat": 41.0297,
       "lng": 28.9486,
       "featured": false
@@ -228,7 +319,14 @@
       "duration": "1-2 saat",
       "fee": "Ücretli",
       "tip": "Kuleye çıkmasanız bile Salacak sahilinde gün batımını izlemek çok keyiflidir.",
-      "image": "img/mekanlar/kiz-kulesi.svg",
+      "image": "img/mekanlar/kiz-kulesi.jpg",
+      "imageAlt": "Kız Kulesi, arkada tarihi yarımada",
+      "photo": {
+        "author": "Jorge Franganillo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul_K%C4%B1z_Kulesi_(54511155871)_(cropped).jpg"
+      },
       "lat": 41.021,
       "lng": 29.0041,
       "featured": false
@@ -243,7 +341,14 @@
       "duration": "2 saat",
       "fee": "Ücretsiz",
       "tip": "Karaköy veya Eminönü'nden vapurla gelmek gezinin en güzel kısmıdır.",
-      "image": "img/mekanlar/kadikoy-carsi.svg",
+      "image": "img/mekanlar/kadikoy-carsi.jpg",
+      "imageAlt": "Kadıköy'de akşam ışıklarında lokantalı bir sokak",
+      "photo": {
+        "author": "Nevit",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y,_NevitDilmen_1.jpg"
+      },
       "lat": 40.9903,
       "lng": 29.0275,
       "featured": false
@@ -258,7 +363,14 @@
       "duration": "1-2 saat",
       "fee": "Ücretli",
       "tip": "Restorasyon dönemlerinde ziyaret kısıtlanabilir; gitmeden önce açık olup olmadığını kontrol edin.",
-      "image": "img/mekanlar/rumeli-hisari.svg",
+      "image": "img/mekanlar/rumeli-hisari.jpg",
+      "imageAlt": "Rumeli Hisarı'nın surları ve kuleleri, önde Boğaz",
+      "photo": {
+        "author": "flowcomm",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_-_53686764072.jpg"
+      },
       "lat": 41.0847,
       "lng": 29.0566,
       "featured": false
@@ -273,7 +385,14 @@
       "duration": "1 saat",
       "fee": "Ücretsiz",
       "tip": "Caminin arka avlusundaki manzara terasını ve Mimar Sinan'ın türbesini kaçırmayın.",
-      "image": "img/mekanlar/suleymaniye-camii.svg",
+      "image": "img/mekanlar/suleymaniye-camii.jpg",
+      "imageAlt": "Pembe gün batımında Süleymaniye Camii ve Haliç kıyısı",
+      "photo": {
+        "author": "Jorge Franganillo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul_sunset_(54490714777).jpg"
+      },
       "lat": 41.0162,
       "lng": 28.964,
       "featured": false
@@ -288,7 +407,14 @@
       "duration": "1-2 saat",
       "fee": "Ücretsiz",
       "tip": "Çıkışta teleferiği, inişte mezarlık arasındaki tarihi patikayı kullanabilirsiniz.",
-      "image": "img/mekanlar/pierre-loti-tepesi.svg",
+      "image": "img/mekanlar/pierre-loti-tepesi.jpg",
+      "imageAlt": "Pierre Loti Tepesi'nden Haliç manzarası",
+      "photo": {
+        "author": "Alena Belova for Exhibo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg"
+      },
       "lat": 41.0539,
       "lng": 28.9338,
       "featured": false
@@ -303,7 +429,14 @@
       "duration": "1-2 saat",
       "fee": "Ücretsiz",
       "tip": "Meydandaki tezgâhlarda kumpir ve waffle denemek Ortaköy klasiğidir.",
-      "image": "img/mekanlar/ortakoy.svg",
+      "image": "img/mekanlar/ortakoy.jpg",
+      "imageAlt": "Ortaköy Camii ve arkasında Boğaziçi Köprüsü",
+      "photo": {
+        "author": "Moataz1997",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg"
+      },
       "lat": 41.0473,
       "lng": 29.027,
       "featured": false
@@ -318,7 +451,14 @@
       "duration": "Tam gün",
       "fee": "Ücretsiz",
       "tip": "Kabataş veya Bostancı iskelelerinden vapura binin; hafta sonları erken saatleri tercih edin.",
-      "image": "img/mekanlar/buyukada.svg",
+      "image": "img/mekanlar/buyukada.jpg",
+      "imageAlt": "Büyükada'da ağaçlı meydan ve tarihi binalar",
+      "photo": {
+        "author": "Metuboy",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BuyukadaMainSquare.jpg"
+      },
       "lat": 40.876,
       "lng": 29.129,
       "featured": false
@@ -333,7 +473,14 @@
       "duration": "2 saat",
       "fee": "Ücretli",
       "tip": "Müzenin terasından Tarihi Yarımada ve Boğaz'ın girişi görülebilir.",
-      "image": "img/mekanlar/istanbul-modern.svg",
+      "image": "img/mekanlar/istanbul-modern.jpg",
+      "imageAlt": "İstanbul Modern'in binası ve önündeki kırmızı tabela",
+      "photo": {
+        "author": "Another Believer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_611.jpg"
+      },
       "lat": 41.0258,
       "lng": 28.9836,
       "featured": false
@@ -348,7 +495,14 @@
       "duration": "30-60 dakika",
       "fee": "Ücretsiz",
       "tip": "Kapalıçarşı gezisiyle birleştirin; çarşının bir kapısı Kapalıçarşı'ya açılır.",
-      "image": "img/mekanlar/sahaflar-carsisi.svg",
+      "image": "img/mekanlar/sahaflar-carsisi.jpg",
+      "imageAlt": "Sahaflar Çarşısı'nda rafları dolu bir kitapçı",
+      "photo": {
+        "author": "Janabaevazizbek",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Be%C5%9Fir_bookstore_in_Sahaflar_%C3%87ar%C5%9F%C4%B1s%C4%B1_20250507.jpg"
+      },
       "lat": 41.0102,
       "lng": 28.9645,
       "featured": false

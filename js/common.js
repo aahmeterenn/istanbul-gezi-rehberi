@@ -267,7 +267,7 @@ function createPlaceCard(place, onFavoriteChange) {
   const image = document.createElement("img");
   image.className = "card-image";
   image.src = place.image;
-  image.alt = `${place.name} çizimi`;
+  image.alt = place.imageAlt;
   image.loading = "lazy";
   image.width = 480;
   image.height = 360;

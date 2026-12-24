@@ -656,11 +656,12 @@ a {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background-color: var(--color-tint);
   border-radius: var(--radius);
   transition: border-radius 0.35s var(--ease-out);
 }
 
-/* Üzerine gelinen kartın çizimi kemer biçimini alır */
+/* Üzerine gelinen kartın fotoğrafı kemer biçimini alır */
 .card:hover .card-image,
 .card:focus-within .card-image {
   border-radius: 50% 50% var(--radius) var(--radius) / 42% 42% var(--radius) var(--radius);
@@ -1098,6 +1099,20 @@ textarea:focus {
   object-fit: cover;
   border-radius: 50% 50% var(--radius) var(--radius) / 42% 42% var(--radius) var(--radius);
   animation: arch-open 0.8s var(--ease-out) both;
+}
+
+.detail-figure {
+  margin: 0;
+}
+
+.photo-credit {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.photo-credit a {
+  color: inherit;
 }
 
 .detail-body {
