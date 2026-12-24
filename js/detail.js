@@ -10,7 +10,7 @@ function fillPlaceDetail(place, categories) {
   document.title = `${place.name} | İstanbul Gezi Rehberi`;
   document.getElementById("detailName").textContent = place.name;
   document.getElementById("detailCategory").textContent = categoryName;
-  document.getElementById("detailDistrict").textContent = `📍 ${place.district}, İstanbul`;
+  document.getElementById("detailDistrict").textContent = `${place.district}, İstanbul`;
   document.getElementById("detailDescription").textContent = place.description;
   document.getElementById("detailDuration").textContent = place.duration;
   document.getElementById("detailFee").textContent = place.fee;
@@ -18,7 +18,7 @@ function fillPlaceDetail(place, categories) {
 
   const image = document.getElementById("detailImage");
   image.src = place.image;
-  image.alt = `${place.name} için ${categoryName.toLowerCase()} temalı çizim`;
+  image.alt = `${place.name} çizimi`;
 
   const mapLink = document.getElementById("detailMapLink");
   mapLink.href = `https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=17/${place.lat}/${place.lng}`;
@@ -26,7 +26,10 @@ function fillPlaceDetail(place, categories) {
   const favoriteButton = document.getElementById("detailFavButton");
   const refreshFavoriteButton = () => {
     const active = isFavorite(place.id);
-    favoriteButton.textContent = active ? "★ Favorilerden çıkar" : "☆ Favorilere ekle";
+    document.getElementById("detailFavLabel").textContent = active
+      ? "Favorilerden çıkar"
+      : "Favorilere ekle";
+    favoriteButton.classList.toggle("is-active", active);
     favoriteButton.classList.toggle("btn-outline", active);
     favoriteButton.classList.toggle("btn-primary", !active);
     favoriteButton.setAttribute("aria-pressed", String(active));
@@ -34,7 +37,7 @@ function fillPlaceDetail(place, categories) {
   refreshFavoriteButton();
 
   favoriteButton.addEventListener("click", () => {
-    toggleFavorite(place.id);
+    if (toggleFavorite(place.id)) popHeart(favoriteButton);
     refreshFavoriteButton();
   });
 

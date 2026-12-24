@@ -1,6 +1,6 @@
 /* =========================================================
    common.js - tüm sayfalarda ortak kullanılan kodlar
-   - Tema (karanlık mod) tercihi: localStorage + classList
+   - Tema seçenekleri (açık / koyu / cihaz): localStorage + classList
    - Mobil menü aç/kapat: classList
    - data.json verisini fetch + async/await ile çekme
    - Favoriler: localStorage
@@ -16,37 +16,82 @@ const STORAGE_KEYS = {
 
 const DATA_URL = "data/data.json";
 
-/* ---------- Tema ---------- */
+/* ---------- Tema: açık, koyu veya cihazın ayarı ---------- */
 
-// Sayfa çizilmeden önce kayıtlı temayı uygula (ekranın beyaz yanıp sönmesini önler).
-// Bu dosya <head> içinde defer olmadan yüklendiği için <html> etiketi zaten mevcuttur.
-const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
-if (savedTheme === "dark") {
-  document.documentElement.classList.add("dark");
+const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function getThemeChoice() {
+  const saved = localStorage.getItem(STORAGE_KEYS.theme);
+  return saved === "light" || saved === "dark" ? saved : "system";
 }
 
-function isDarkMode() {
-  return document.documentElement.classList.contains("dark");
-}
+function applyTheme() {
+  const choice = getThemeChoice();
+  const isDark = choice === "dark" || (choice === "system" && darkSchemeQuery.matches);
+  document.documentElement.classList.toggle("dark", isDark);
 
-function updateThemeButton(button) {
-  const dark = isDarkMode();
-  button.textContent = dark ? "☀️" : "🌙";
-  button.setAttribute("aria-label", dark ? "Açık moda geç" : "Karanlık moda geç");
-  button.setAttribute("aria-pressed", String(dark));
-}
-
-function setupThemeToggle() {
-  const themeButton = document.getElementById("themeToggle");
-  if (!themeButton) return;
-
-  updateThemeButton(themeButton);
-
-  themeButton.addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark");
-    localStorage.setItem(STORAGE_KEYS.theme, isDarkMode() ? "dark" : "light");
-    updateThemeButton(themeButton);
+  document.querySelectorAll(".theme-option").forEach((option) => {
+    const isActive = option.dataset.themeChoice === choice;
+    option.classList.toggle("is-active", isActive);
+    option.setAttribute("aria-pressed", String(isActive));
   });
+}
+
+// Sayfa çizilmeden önce kayıtlı temayı uygula (ekranın yanıp sönmesini önler).
+// Bu dosya <head> içinde defer olmadan yüklendiği için <html> etiketi zaten mevcuttur.
+applyTheme();
+
+// "Cihaz" seçiliyken işletim sisteminin teması değişirse siteyi de güncelle
+darkSchemeQuery.addEventListener("change", applyTheme);
+
+// Yeni temayı, basılan butonun ortasından büyüyen bir daireyle gösterir.
+// View Transitions desteklenmiyorsa tema animasyonsuz değişir.
+function changeTheme(choice, button) {
+  localStorage.setItem(STORAGE_KEYS.theme, choice);
+
+  if (!document.startViewTransition || reducedMotionQuery.matches) {
+    applyTheme();
+    return;
+  }
+
+  const root = document.documentElement;
+  const { left, top, width, height } = button.getBoundingClientRect();
+  root.style.setProperty("--reveal-x", `${left + width / 2}px`);
+  root.style.setProperty("--reveal-y", `${top + height / 2}px`);
+  root.classList.add("theme-changing");
+
+  const transition = document.startViewTransition(applyTheme);
+  transition.ready.catch(() => {}); // sekme gizliyse animasyon atlanır, tema yine değişir
+  transition.finished.finally(() => root.classList.remove("theme-changing"));
+}
+
+function setupThemeSwitch() {
+  applyTheme();
+  document.querySelectorAll(".theme-option").forEach((option) => {
+    option.addEventListener("click", () => changeTheme(option.dataset.themeChoice, option));
+  });
+}
+
+/* ---------- İkonlar (img/icons.svg) ---------- */
+
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+function createIcon(name, extraClass = "") {
+  const icon = document.createElementNS(SVG_NAMESPACE, "svg");
+  icon.setAttribute("class", `icon icon-${name} ${extraClass}`.trim());
+  icon.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(SVG_NAMESPACE, "use");
+  use.setAttribute("href", `img/icons.svg#${name}`);
+  icon.append(use);
+  return icon;
+}
+
+// İkon + metin çifti: ilçe, süre, nem gibi satırlar için
+function createIconText(tagName, iconName, text) {
+  const element = document.createElement(tagName);
+  element.append(createIcon(iconName), text);
+  return element;
 }
 
 /* ---------- Mobil menü ---------- */
@@ -125,7 +170,7 @@ function showError(container, message, onRetry) {
   container.classList.add("is-error");
 
   const text = document.createElement("p");
-  text.textContent = `⚠️ ${message}`;
+  text.textContent = message;
   container.append(text);
 
   if (onRetry) {
@@ -195,82 +240,105 @@ function toggleFavorite(placeId) {
 function updateFavoriteBadge() {
   const badge = document.getElementById("favBadge");
   if (badge) {
-    badge.textContent = String(getFavoriteIds().length);
+    const count = getFavoriteIds().length;
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
   }
+}
+
+// Favoriye eklenince kalbi bir kez zıplatır
+function popHeart(button) {
+  button.classList.add("is-popping");
+  button.addEventListener("animationend", () => button.classList.remove("is-popping"), { once: true });
 }
 
 function updateFavoriteButton(button, placeName, active) {
   button.classList.toggle("is-active", active);
-  button.textContent = active ? "★" : "☆";
   button.setAttribute("aria-pressed", String(active));
   button.setAttribute(
     "aria-label",
-    active ? `${placeName} favorilerden çıkar` : `${placeName} favorilere ekle`
+    active ? `${placeName}: favorilerden çıkar` : `${placeName}: favorilere ekle`
   );
 }
 
 /* ---------- Mekan kartı (createElement ile dinamik oluşturma) ---------- */
 
-function createPlaceCard(place, categories, onFavoriteChange) {
+function createPlaceCard(place, onFavoriteChange) {
   const card = document.createElement("article");
   card.className = "card";
+  // Liste yeniden sıralanırken tarayıcının kartı tanıması için benzersiz ad (bkz. places.js)
+  card.style.setProperty("--card-name", `card-${place.id}`);
 
   const image = document.createElement("img");
   image.className = "card-image";
   image.src = place.image;
-  image.alt = `${place.name} için ${getCategoryName(categories, place.category).toLowerCase()} temalı çizim`;
+  image.alt = `${place.name} çizimi`;
   image.loading = "lazy";
-  image.width = 400;
-  image.height = 250;
+  image.width = 480;
+  image.height = 360;
 
   const body = document.createElement("div");
   body.className = "card-body";
 
-  const badge = document.createElement("p");
-  badge.className = "badge";
-  badge.textContent = getCategoryName(categories, place.category);
-
   const title = document.createElement("h3");
   title.className = "card-title";
-  title.textContent = place.name;
+  const detailLink = document.createElement("a");
+  detailLink.href = `mekan.html?id=${encodeURIComponent(place.id)}`;
+  detailLink.textContent = place.name;
+  title.append(detailLink);
 
   const meta = document.createElement("p");
   meta.className = "card-meta";
-  meta.textContent = `📍 ${place.district} · ⏱ ${place.duration}`;
+  meta.append(
+    createIconText("span", "pin", place.district),
+    createIconText("span", "clock", place.duration)
+  );
 
   const summary = document.createElement("p");
   summary.className = "card-text";
   summary.textContent = place.summary;
 
-  const actions = document.createElement("div");
-  actions.className = "card-actions";
-
-  const detailLink = document.createElement("a");
-  detailLink.className = "text-link";
-  detailLink.href = `mekan.html?id=${encodeURIComponent(place.id)}`;
-  detailLink.textContent = "Detayları gör →";
-
   const favoriteButton = document.createElement("button");
   favoriteButton.type = "button";
   favoriteButton.className = "fav-button";
+  favoriteButton.append(createIcon("heart"));
   updateFavoriteButton(favoriteButton, place.name, isFavorite(place.id));
 
   favoriteButton.addEventListener("click", () => {
     const nowFavorite = toggleFavorite(place.id);
     updateFavoriteButton(favoriteButton, place.name, nowFavorite);
+    if (nowFavorite) popHeart(favoriteButton);
     if (onFavoriteChange) onFavoriteChange(place, nowFavorite);
   });
 
-  actions.append(detailLink, favoriteButton);
-  body.append(badge, title, meta, summary, actions);
-  card.append(image, body);
+  body.append(title, meta, summary);
+  card.append(image, body, favoriteButton);
   return card;
+}
+
+// Izgarayı yeniden çizerken kartları eski yerlerinden yeni yerlerine kaydırır
+let latestRearrange = null;
+
+function rearrangeCards(grid, render) {
+  if (!document.startViewTransition || reducedMotionQuery.matches) {
+    render();
+    return;
+  }
+
+  grid.classList.add("is-rearranging");
+  const transition = document.startViewTransition(render);
+  latestRearrange = transition;
+  transition.ready.catch(() => {});
+  transition.finished.finally(() => {
+    // Bu sırada yeni bir geçiş başladıysa sınıfı o kaldırır
+    if (latestRearrange === transition) grid.classList.remove("is-rearranging");
+  });
 }
 
 /* ---------- Sayfa açılışı ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  setupThemeToggle();
+  setupThemeSwitch();
   setupMobileMenu();
   updateFavoriteBadge();
 });

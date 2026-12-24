@@ -18,12 +18,12 @@ function showEmptyFavorites() {
   status.classList.remove("is-error");
 
   const text = document.createElement("p");
-  text.textContent = "Henüz favori mekanınız yok. Beğendiğiniz yerlerdeki ☆ butonuna tıklayarak ekleyebilirsiniz.";
+  text.textContent = "Henüz favori mekanınız yok. Bir mekanın üzerindeki kalbe basınca burada görünür.";
 
   const link = document.createElement("a");
   link.className = "btn btn-primary";
   link.href = "mekanlar.html";
-  link.textContent = "Gezilecek yerlere göz at";
+  link.textContent = "Gezilecek yerleri gör";
 
   status.append(text, link);
 }
@@ -44,8 +44,8 @@ function renderFavorites() {
   clearStatus(document.getElementById("favStatus"));
   favoritePlaces.forEach((place) => {
     // Favoriden çıkarılan kart listeden kaldırılır
-    const card = createPlaceCard(place, favoritesData.categories, (changedPlace, nowFavorite) => {
-      if (!nowFavorite) renderFavorites();
+    const card = createPlaceCard(place, (changedPlace, nowFavorite) => {
+      if (!nowFavorite) rearrangeCards(grid, renderFavorites);
     });
     grid.append(card);
   });

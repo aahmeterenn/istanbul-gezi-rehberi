@@ -51,14 +51,35 @@ function renderPlaceList() {
   if (visiblePlaces.length === 0) {
     // Kullanıcının yazdığı arama metni textContent ile güvenli şekilde gösterilir
     const searchInfo = listState.searchText ? `"${listState.searchText}" için ` : "";
-    showMessage(status, `${searchInfo}sonuç bulunamadı. Farklı bir arama veya kategori deneyin.`);
+    showMessage(status, `${searchInfo}sonuç bulunamadı.`);
+    const resetButton = document.createElement("button");
+    resetButton.type = "button";
+    resetButton.className = "btn btn-outline";
+    resetButton.textContent = "Tüm yerleri göster";
+    resetButton.addEventListener("click", resetFilters);
+    status.append(resetButton);
     return;
   }
 
   clearStatus(status);
   visiblePlaces.forEach((place) => {
-    grid.append(createPlaceCard(place, listState.categories));
+    grid.append(createPlaceCard(place));
   });
+}
+
+// Kategori veya sıralama değişince kartlar yeni yerlerine kayarak gider
+function rearrangePlaceList() {
+  rearrangeCards(document.getElementById("placesGrid"), renderPlaceList);
+}
+
+function resetFilters() {
+  const searchInput = document.getElementById("searchInput");
+  searchInput.value = "";
+  listState.searchText = "";
+  listState.activeCategory = "hepsi";
+  setActiveChip(document.querySelector('#categoryChips [data-category="hepsi"]'));
+  rearrangePlaceList();
+  searchInput.focus();
 }
 
 function setActiveChip(activeButton) {
@@ -80,7 +101,7 @@ function createCategoryChip(categoryId, label) {
   chip.addEventListener("click", () => {
     listState.activeCategory = categoryId;
     setActiveChip(chip);
-    renderPlaceList();
+    rearrangePlaceList();
   });
   return chip;
 }
@@ -111,6 +132,10 @@ function setupFilterEvents() {
   const searchInput = document.getElementById("searchInput");
   const sortSelect = document.getElementById("sortSelect");
 
+  // Ana sayfadaki arama kutusundan gelindiyse (?ara=...) aynı aramayı uygula
+  searchInput.value = new URLSearchParams(window.location.search).get("ara") || "";
+  listState.searchText = searchInput.value;
+
   // input: her tuş vuruşunda listeyi süz
   searchInput.addEventListener("input", () => {
     listState.searchText = searchInput.value;
@@ -120,7 +145,7 @@ function setupFilterEvents() {
   // change: sıralama değişince listeyi yeniden çiz
   sortSelect.addEventListener("change", () => {
     listState.sortOrder = sortSelect.value;
-    renderPlaceList();
+    rearrangePlaceList();
   });
 
   // submit: arama kutusunda Enter'a basınca sayfa yenilenmesin

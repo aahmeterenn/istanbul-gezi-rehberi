@@ -19,16 +19,16 @@ const GOOD_DAY_RAIN_LIMIT = 40;
 
 // WMO hava durumu kodlarını Türkçe açıklama ve simgeye çevirir
 function describeWeatherCode(code) {
-  if (code === 0) return { text: "Açık", icon: "☀️" };
-  if (code <= 2) return { text: "Parçalı bulutlu", icon: "⛅" };
-  if (code === 3) return { text: "Kapalı", icon: "☁️" };
-  if (code <= 48) return { text: "Sisli", icon: "🌫️" };
-  if (code <= 57) return { text: "Çisenti", icon: "🌦️" };
-  if (code <= 67) return { text: "Yağmurlu", icon: "🌧️" };
-  if (code <= 77) return { text: "Karlı", icon: "🌨️" };
-  if (code <= 82) return { text: "Sağanak yağış", icon: "🌧️" };
-  if (code <= 86) return { text: "Kar sağanağı", icon: "❄️" };
-  return { text: "Gök gürültülü fırtına", icon: "⛈️" };
+  if (code === 0) return { text: "Açık", icon: "clear" };
+  if (code <= 2) return { text: "Parçalı bulutlu", icon: "partly" };
+  if (code === 3) return { text: "Kapalı", icon: "cloud" };
+  if (code <= 48) return { text: "Sisli", icon: "fog" };
+  if (code <= 57) return { text: "Çisenti", icon: "drizzle" };
+  if (code <= 67) return { text: "Yağmurlu", icon: "rain" };
+  if (code <= 77) return { text: "Karlı", icon: "snow" };
+  if (code <= 82) return { text: "Sağanak yağış", icon: "rain" };
+  if (code <= 86) return { text: "Kar sağanağı", icon: "snow" };
+  return { text: "Gök gürültülü fırtına", icon: "storm" };
 }
 
 function getVisitAdvice(temperature, weatherCode) {
@@ -42,10 +42,7 @@ function renderWeather(container, current) {
   container.replaceChildren();
   const description = describeWeatherCode(current.weather_code);
 
-  const icon = document.createElement("span");
-  icon.className = "weather-icon";
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = description.icon;
+  const icon = createIcon(description.icon, "weather-icon");
 
   const main = document.createElement("div");
   const temperature = document.createElement("p");
@@ -53,19 +50,18 @@ function renderWeather(container, current) {
   temperature.textContent = `${Math.round(current.temperature_2m)}°C`;
   const descriptionText = document.createElement("p");
   descriptionText.className = "weather-desc";
-  descriptionText.textContent = `${description.text} · Hissedilen ${Math.round(current.apparent_temperature)}°C`;
+  descriptionText.textContent = `Şu an ${description.text.toLocaleLowerCase("tr-TR")}, hissedilen ${Math.round(current.apparent_temperature)}°C`;
   main.append(temperature, descriptionText);
 
   const details = document.createElement("ul");
   details.className = "weather-details";
-  const humidity = document.createElement("li");
-  humidity.textContent = `💧 Nem: %${current.relative_humidity_2m}`;
-  const wind = document.createElement("li");
-  wind.textContent = `💨 Rüzgâr: ${Math.round(current.wind_speed_10m)} km/sa`;
-  details.append(humidity, wind);
+  details.append(
+    createIconText("li", "drop", `Nem %${current.relative_humidity_2m}`),
+    createIconText("li", "wind", `Rüzgâr ${Math.round(current.wind_speed_10m)} km/sa`)
+  );
 
   const advice = document.createElement("p");
-  advice.className = "weather-desc weather-advice";
+  advice.className = "weather-advice";
   advice.textContent = getVisitAdvice(current.temperature_2m, current.weather_code);
 
   container.append(icon, main, details, advice);
@@ -112,7 +108,28 @@ function findBestDay(days) {
   });
 }
 
-function createForecastItem(day, isBestDay) {
+function createTextSpan(className, text) {
+  const span = document.createElement("span");
+  span.className = className;
+  span.textContent = text;
+  return span;
+}
+
+// Günün sıcaklık aralığını, haftanın tamamına göre konumlanan bir çubukla gösterir
+function createTemperatureBar(day, weekMin, weekMax) {
+  const range = Math.max(weekMax - weekMin, 1);
+  const fill = document.createElement("span");
+  fill.className = "forecast-bar-fill";
+  fill.style.setProperty("--bar-start", `${((day.minTemp - weekMin) / range) * 100}%`);
+  fill.style.setProperty("--bar-end", `${((weekMax - day.maxTemp) / range) * 100}%`);
+
+  const bar = document.createElement("span");
+  bar.className = "forecast-bar";
+  bar.append(fill);
+  return bar;
+}
+
+function createForecastItem(day, isBestDay, weekMin, weekMax) {
   const description = describeWeatherCode(day.weatherCode);
 
   const item = document.createElement("li");
@@ -120,47 +137,31 @@ function createForecastItem(day, isBestDay) {
   item.classList.toggle("is-best", isBestDay);
   item.classList.toggle("is-rainy", day.rainChance >= GOOD_DAY_RAIN_LIMIT);
 
-  const name = document.createElement("p");
-  name.className = "forecast-name";
-  name.textContent = day.label;
+  const name = createTextSpan("forecast-name", day.label);
+  if (isBestDay) name.append(createTextSpan("forecast-badge", "En iyi gün"));
 
-  const icon = document.createElement("p");
-  icon.className = "forecast-icon";
-  icon.textContent = description.icon;
-  icon.setAttribute("aria-hidden", "true");
-
-  const descriptionText = document.createElement("p");
-  descriptionText.className = "forecast-desc";
-  descriptionText.textContent = description.text;
-
-  const temperatures = document.createElement("p");
-  temperatures.className = "forecast-temp";
-  const maxTemp = document.createElement("strong");
-  maxTemp.textContent = `${day.maxTemp}°`;
-  const minTemp = document.createElement("span");
-  minTemp.textContent = ` / ${day.minTemp}°`;
-  temperatures.append(maxTemp, minTemp);
-
-  const rain = document.createElement("p");
+  const rain = createIconText("span", "drop", `%${day.rainChance}`);
   rain.className = "forecast-rain";
-  rain.textContent = `💧 %${day.rainChance}`;
-  rain.title = "En yüksek yağış olasılığı";
 
-  item.append(name, icon, descriptionText, temperatures, rain);
-
-  if (isBestDay) {
-    const badge = document.createElement("p");
-    badge.className = "forecast-badge";
-    badge.textContent = "En iyi gün";
-    item.append(badge);
-  }
+  const visibleParts = [
+    name,
+    createIcon(description.icon, "forecast-icon"),
+    rain,
+    createTextSpan("forecast-min", `${day.minTemp}°`),
+    createTemperatureBar(day, weekMin, weekMax),
+    createTextSpan("forecast-max", `${day.maxTemp}°`),
+  ];
+  visibleParts.forEach((part) => part.setAttribute("aria-hidden", "true"));
 
   // Ekran okuyucular için günün tek cümlelik özeti
-  item.setAttribute(
-    "aria-label",
+  const spokenSummary = createTextSpan(
+    "visually-hidden",
     `${day.label}: ${description.text}, en yüksek ${day.maxTemp}, en düşük ${day.minTemp} derece, ` +
       `yağış olasılığı yüzde ${day.rainChance}${isBestDay ? ", gezi için en iyi gün" : ""}`
   );
+
+  item.title = description.text;
+  item.append(...visibleParts, spokenSummary);
   return item;
 }
 
@@ -171,16 +172,17 @@ function renderForecast(daily) {
 
   const days = buildForecastDays(daily);
   const bestDay = findBestDay(days);
+  const weekMin = Math.min(...days.map((day) => day.minTemp));
+  const weekMax = Math.max(...days.map((day) => day.maxTemp));
 
   forecastList.replaceChildren();
   days.forEach((day) => {
-    forecastList.append(createForecastItem(day, day === bestDay));
+    forecastList.append(createForecastItem(day, day === bestDay, weekMin, weekMax));
   });
 
   forecastSummary.textContent = bestDay
-    ? `Önümüzdeki 7 günde açık hava mekanları için en uygun gün: ${bestDay.label} ` +
-      `(yağış olasılığı %${bestDay.rainChance}, en yüksek ${bestDay.maxTemp}°C).`
-    : "Bu hafta her gün yağış bekleniyor; müzeler ve kapalı çarşılar iyi bir seçim olabilir.";
+    ? `Açık hava gezisi için en uygun gün: ${bestDay.label.toLocaleLowerCase("tr-TR")}.`
+    : "Bu hafta her gün yağış bekleniyor. Müzeler ve kapalı çarşılar iyi bir seçim olabilir.";
 
   forecastBox.hidden = false;
 }
@@ -217,7 +219,7 @@ async function loadFeaturedPlaces() {
     const featuredPlaces = data.places.filter((place) => place.featured);
     clearStatus(status);
     featuredPlaces.forEach((place) => {
-      grid.append(createPlaceCard(place, data.categories));
+      grid.append(createPlaceCard(place));
     });
   } catch (error) {
     showError(status, getLoadErrorMessage(error), loadFeaturedPlaces);

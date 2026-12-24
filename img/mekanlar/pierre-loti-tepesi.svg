@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+<rect x="0" y="0" width="480" height="360" fill="#f6d9cf"/>
+<path d="M0 170Q120 110 240 150T480 120V360H0z" fill="#2f7d5b"/>
+<path d="M480 175Q330 170 300 220T120 290T0 330V360H480z" fill="#1f4fa8"/>
+<path d="M0 60L480 130" fill="none" stroke="#12284a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 73v20" fill="none" stroke="#12284a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="93" width="48" height="38" fill="#d94f38" rx="8"/>
+<rect x="73" y="100" width="34" height="15" fill="#f3f8fa" rx="3"/>
+<path d="M385 116v20" fill="none" stroke="#12284a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="361" y="136" width="48" height="38" fill="#d94f38" rx="8"/>
+<rect x="368" y="143" width="34" height="15" fill="#f3f8fa" rx="3"/>
+<path d="M150 205h100q-4 40 -20 55t0 70h-60q14 -50 0 -70t-20 -55z" fill="#fbe9e2"/>
+<path d="M156 222h88q-6 28 -18 40t0 60h-52q12 -45 0 -60t-18 -40z" fill="#b5341f"/>
+<path d="M120 328h160q-10 18 -40 18h-80q-30 0 -40 -18z" fill="#f3f8fa"/>
+<path d="M185 188q-10 -14 0 -26t0 -24M214 188q-10 -14 0 -26t0 -24" fill="none" stroke="#f3f8fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

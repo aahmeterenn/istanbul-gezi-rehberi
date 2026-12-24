@@ -8,7 +8,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/common.js"></script>
   <script src="js/detail.js" defer></script>
@@ -31,36 +31,40 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
           <li><a class="nav-link" href="mekanlar.html">Gezilecek Yerler</a></li>
-          <li><a class="nav-link" href="favoriler.html">Favorilerim <span class="fav-badge" id="favBadge">0</span></a></li>
+          <li><a class="nav-link" href="favoriler.html">Favorilerim <span class="fav-badge" id="favBadge" hidden>0</span></a></li>
           <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
         </ul>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Karanlık moda geç">🌙</button>
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="Tema seçimi">
+          <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Açık tema" title="Açık tema"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#sun"></use></svg></button>
+          <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Koyu tema" title="Koyu tema"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#moon"></use></svg></button>
+          <button class="theme-option" type="button" data-theme-choice="system" aria-pressed="false" aria-label="Cihazın temasını kullan" title="Cihazın temasını kullan"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#system"></use></svg></button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="section container">
-      <a class="text-link back-link" href="mekanlar.html">← Tüm mekanlara dön</a>
+      <a class="text-link back-link" href="mekanlar.html"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#back"></use></svg> Tüm yerler</a>
       <div class="status" id="detailStatus" aria-live="polite"></div>
       <article class="detail" id="placeDetail" hidden>
-        <img class="detail-image" id="detailImage" src="img/tarihi.svg" alt="">
+        <img class="detail-image" id="detailImage" src="img/mekanlar/galata-kulesi.svg" alt="Seçilen mekanın çizimi" width="480" height="360">
         <div class="detail-body">
-          <p class="badge" id="detailCategory"></p>
           <h1 id="detailName"></h1>
           <p class="detail-district" id="detailDistrict"></p>
           <p id="detailDescription"></p>
           <dl class="detail-facts">
             <div><dt>Tahmini süre</dt><dd id="detailDuration"></dd></div>
             <div><dt>Giriş</dt><dd id="detailFee"></dd></div>
+            <div><dt>Kategori</dt><dd id="detailCategory"></dd></div>
           </dl>
           <aside class="detail-tip">
-            <h2>💡 İpucu</h2>
+            <h2>Gitmeden önce</h2>
             <p id="detailTip"></p>
           </aside>
           <div class="detail-actions">
-            <button class="btn btn-primary" id="detailFavButton" type="button">☆ Favorilere ekle</button>
-            <a class="btn btn-outline" id="detailMapLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">Haritada göster</a>
+            <button class="btn btn-primary" id="detailFavButton" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><span id="detailFavLabel">Favorilere ekle</span></button>
+            <a class="btn btn-outline" id="detailMapLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pin"></use></svg>Haritada göster</a>
           </div>
         </div>
       </article>
@@ -69,7 +73,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 İstanbul Gezi Rehberi · CEN303 Final Projesi</p>
+      <p>© 2026 İstanbul Gezi Rehberi, CEN303 final projesi</p>
       <ul class="footer-links">
         <li><a href="mekanlar.html">Gezilecek Yerler</a></li>
         <li><a href="favoriler.html">Favorilerim</a></li>
