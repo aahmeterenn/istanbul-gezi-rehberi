@@ -27,16 +27,8 @@
   --color-success: #1f6b4a;
   --color-success-bg: #dff0e4;
 
-  /* Boğaz sahnesi: gündüz */
-  --scene-sky: #bfe0ee;
-  --scene-far: #9ccbdc;
-  --scene-land: #2f7d8f;
-  --scene-bridge: #d94f38;
-  --scene-water: #1f4fa8;
-  --scene-wave: #7fb0dc;
-  --scene-hull: #12284a;
-  --scene-deck: #ffffff;
-  --scene-glass: #1f4fa8;
+  /* Ana sayfa girişinin zemini */
+  --color-hero: #bfe0ee;
 
   --font-body: "Sofia Sans", system-ui, "Segoe UI", sans-serif;
   --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
@@ -67,16 +59,7 @@
   --color-success: #8fd6b0;
   --color-success-bg: #163a35;
 
-  /* Boğaz sahnesi: gece */
-  --scene-sky: #0e2242;
-  --scene-far: #18365f;
-  --scene-land: #0a1830;
-  --scene-bridge: #a8402f;
-  --scene-water: #123061;
-  --scene-wave: #3f6aa6;
-  --scene-hull: #050d1c;
-  --scene-deck: #c4d5e6;
-  --scene-glass: #f2b632;
+  --color-hero: #0e2242;
 }
 
 /* ---------- 2. Temel stiller ---------- */
@@ -460,19 +443,15 @@ a {
 
 /* ---------- 5. Ana sayfa girişi: Boğaz sahnesi ---------- */
 .hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 640px;
-  overflow: hidden;
-  background-color: var(--scene-sky);
+  padding-block: 2.5rem 2rem;
+  background-color: var(--color-hero);
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  padding-top: 2.5rem;
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
 }
 
 .hero h1 {
@@ -533,95 +512,44 @@ a {
   text-decoration-thickness: 3px;
 }
 
-.bosphorus {
-  display: block;
+.hero-figure,
+.tips-figure {
+  margin: 0;
+}
+
+/* Fotoğraf, detay sayfasındaki gibi kemer biçimindedir */
+.hero-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50% 50% var(--radius) var(--radius) / 42% 42% var(--radius) var(--radius);
+  animation: arch-open 0.8s var(--ease-out) both;
+}
+
+/* Gündüz ve gece fotoğrafı üst üste durur; .dark sınıfı hangisinin görüneceğini belirler */
+.hero-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(270px, 32vw, 440px);
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.8s ease, visibility 0.8s;
+  animation: photo-settle 5s var(--ease-out) both;
 }
 
-.scene-sun,
-.scene-moon {
-  fill: var(--color-accent);
-  transition: transform 0.9s var(--ease-out);
-}
-
-/* Açık temada ay ufkun altındadır; koyu temada güneş batar, ay doğar */
-.scene-moon,
-.dark .scene-sun {
-  transform: translateY(330px);
-}
-
-.dark .scene-moon {
-  fill: #f6e4b5;
-  transform: none;
-}
-
-.scene-far {
-  fill: var(--scene-far);
-}
-
-.scene-land {
-  fill: var(--scene-land);
-}
-
-.scene-tower {
-  fill: var(--scene-deck);
-}
-
-.scene-bridge {
-  fill: var(--scene-bridge);
-}
-
-.scene-cable,
-.scene-hanger {
-  fill: none;
-  stroke: var(--scene-bridge);
-  stroke-width: 4;
-}
-
-.scene-hanger {
-  stroke-width: 1.5;
-}
-
-.scene-lights {
-  fill: var(--color-accent);
+.hero-photo-night,
+.dark .hero-photo-day {
   opacity: 0;
-  transition: opacity 0.6s ease 0.3s;
+  visibility: hidden;
 }
 
-.dark .scene-lights {
+.dark .hero-photo-night {
   opacity: 1;
+  visibility: visible;
 }
 
-.scene-water {
-  fill: var(--scene-water);
-}
-
-.scene-wave {
-  fill: none;
-  stroke: var(--scene-wave);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.ferry-hull {
-  fill: var(--scene-hull);
-}
-
-.ferry-stripe {
-  fill: #d94f38;
-}
-
-.ferry-deck {
-  fill: var(--scene-deck);
-}
-
-.ferry-funnel {
-  fill: var(--color-accent);
-}
-
-.ferry-windows {
-  fill: var(--scene-glass);
+.hero-photo-night {
+  object-position: 0% 50%;
 }
 
 /* Diğer sayfaların başlığı */
@@ -637,6 +565,56 @@ a {
 
 .page-banner + .section {
   padding-top: 2rem;
+}
+
+/* Ana sayfadaki yaka kartları */
+.side-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.side-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.side-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.side-card:hover img,
+.side-card:focus img {
+  transform: scale(1.05);
+}
+
+.side-card-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3.5rem 1.25rem 1rem;
+  background-image: linear-gradient(transparent, rgba(9, 20, 40, 0.88));
+  font-weight: 600;
+}
+
+.side-card strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
 }
 
 /* ---------- 6. Mekan kartları (CSS Grid) ---------- */
@@ -753,6 +731,105 @@ a {
 
 .is-popping .icon-heart {
   animation: heart-pop 0.45s var(--ease-out);
+}
+
+/* "Gittim" düğmesi: kart bağlantısının üstünde kalır */
+.visited-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0.3rem 1rem 0.3rem 0.8rem;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.visited-button:hover,
+.visited-button:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-tint);
+}
+
+.visited-button.is-active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.card-body .visited-button {
+  margin-top: auto;
+}
+
+.detail-actions .visited-button {
+  min-height: 46px;
+  margin-top: 0;
+  border-radius: var(--radius-small);
+}
+
+/* Gittiklerim sayfasının özeti */
+.visited-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background-color: var(--color-tint);
+}
+
+.visited-summary[hidden] {
+  display: none;
+}
+
+.visited-summary > div {
+  flex: 1 1 280px;
+}
+
+.visited-count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.visited-progress {
+  width: 100%;
+  height: 12px;
+  margin-block: 0.75rem 0.5rem;
+  accent-color: var(--color-primary);
+}
+
+.visited-sides {
+  margin: 0;
+}
+
+/* Fotoğraf kaynakları sayfası */
+.credits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits-list li {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 7. Yükleniyor / hata / boş durumları ---------- */
@@ -975,6 +1052,7 @@ a {
 
 .tips-image {
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
 }
 
@@ -1041,6 +1119,85 @@ textarea:focus {
   gap: 0.3rem;
 }
 
+/* Yaka seçimi: listenin en belirgin filtresi */
+.side-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.side-switch legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.side-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 60px;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background-color: var(--color-tint);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.side-option:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.side-option:hover,
+.side-option:focus {
+  border-color: var(--color-primary);
+}
+
+.side-option.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.side-option-count {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.hide-visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hide-visited input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-primary);
+}
+
+.load-more {
+  display: flex;
+  margin: 2.5rem auto 0;
+}
+
+.load-more[hidden] {
+  display: none;
+}
+
 .chip-group {
   display: flex;
   flex-wrap: wrap;
@@ -1103,16 +1260,6 @@ textarea:focus {
 
 .detail-figure {
   margin: 0;
-}
-
-.photo-credit {
-  margin-top: 0.6rem;
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-
-.photo-credit a {
-  color: inherit;
 }
 
 .detail-body {
@@ -1326,47 +1473,10 @@ textarea:focus {
 
 /* ---------- 14. Hareket ---------- */
 
-/* Sayfa açılışındaki tek büyük hareket: vapur Boğaz'ı geçip ortaya gelir */
-.ferry {
-  animation: ferry-cross 6s var(--ease-out) both;
-}
-
-.ferry-bob {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: ferry-bob 3s ease-in-out 5;
-}
-
-.scene-wave {
-  animation: wave-drift 5s linear 4;
-}
-
-.scene-wave-near {
-  animation-name: wave-drift-near;
-  animation-duration: 6s;
-}
-
-@keyframes ferry-cross {
+/* Sayfa açılışında kemer açılırken fotoğraf yavaşça uzaklaşıp yerine oturur */
+@keyframes photo-settle {
   from {
-    transform: translateX(-900px);
-  }
-}
-
-@keyframes ferry-bob {
-  50% {
-    transform: translateY(4px) rotate(-0.8deg);
-  }
-}
-
-@keyframes wave-drift {
-  to {
-    transform: translateX(60px);
-  }
-}
-
-@keyframes wave-drift-near {
-  to {
-    transform: translateX(80px);
+    transform: scale(1.18);
   }
 }
 
@@ -1421,14 +1531,10 @@ textarea:focus {
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Tema değişirken arka planlar ve Boğaz sahnesinin renkleri yumuşakça geçer */
+/* Tema değişirken arka planlar yumuşakça geçer */
 .theme-changing body,
-.theme-changing body *:not(.bosphorus *, .icon) {
+.theme-changing body *:not(.hero-photo, .icon) {
   transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.theme-changing .bosphorus *:not(.scene-sun, .scene-moon, .scene-lights) {
-  transition: fill 0.4s ease, stroke 0.4s ease;
 }
 
 /* Hareket azaltmayı tercih eden kullanıcılar için animasyonları kapat */
@@ -1460,8 +1566,27 @@ textarea:focus {
     grid-template-columns: 2fr 1fr;
   }
 
-  .chip-group {
+  .chip-group,
+  .hide-visited,
+  .side-switch {
     grid-column: 1 / -1;
+  }
+
+  .side-switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .side-option {
+    padding: 0.7rem 1rem;
+    font-size: 1.5rem;
+  }
+
+  .side-option:first-of-type {
+    grid-column: auto;
+  }
+
+  .side-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .forecast-day {
@@ -1476,8 +1601,16 @@ textarea:focus {
   }
 }
 
-/* Geniş tablet: 768px ve üzeri - hamburger gizlenir, menü yatay olur */
+/* Geniş tablet: 768px ve üzeri */
 @media (min-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+/* Masaüstü: 992px ve üzeri - hamburger gizlenir, menü yatay olur */
+@media (min-width: 992px) {
   .menu-toggle {
     display: none;
   }
@@ -1506,25 +1639,13 @@ textarea:focus {
     margin-left: 1rem;
   }
 
-  .detail {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
-}
-
-/* Masaüstü: 992px ve üzeri */
-@media (min-width: 992px) {
   .section {
     padding-block: 4rem;
   }
 
-  .hero-content {
-    padding-top: 2.25rem;
-  }
-
-  /* Sahnenin üstü boş gökyüzüdür; metnin altına doğru yukarı çekilir */
-  .bosphorus {
-    margin-top: -4.5rem;
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
   }
 
   .weather-temp {

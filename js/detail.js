@@ -10,6 +10,7 @@ function fillPlaceDetail(place, categories) {
   document.title = `${place.name} | İstanbul Gezi Rehberi`;
   document.getElementById("detailName").textContent = place.name;
   document.getElementById("detailCategory").textContent = categoryName;
+  document.getElementById("detailSide").textContent = SIDE_NAMES[place.side];
   document.getElementById("detailDistrict").textContent = `${place.district}, İstanbul`;
   document.getElementById("detailDescription").textContent = place.description;
   document.getElementById("detailDuration").textContent = place.duration;
@@ -19,14 +20,6 @@ function fillPlaceDetail(place, categories) {
   const image = document.getElementById("detailImage");
   image.src = place.image;
   image.alt = place.imageAlt;
-
-  // Fotoğrafların lisansı, fotoğrafçının ve lisansın belirtilmesini ister
-  const authorLink = document.getElementById("photoAuthor");
-  authorLink.textContent = place.photo.author;
-  authorLink.href = place.photo.source;
-  const licenseLink = document.getElementById("photoLicense");
-  licenseLink.textContent = place.photo.license;
-  licenseLink.href = place.photo.licenseUrl;
 
   const mapLink = document.getElementById("detailMapLink");
   mapLink.href = `https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=17/${place.lat}/${place.lng}`;
@@ -48,6 +41,8 @@ function fillPlaceDetail(place, categories) {
     if (toggleFavorite(place.id)) popHeart(favoriteButton);
     refreshFavoriteButton();
   });
+
+  favoriteButton.after(createVisitedButton(place));
 
   document.getElementById("placeDetail").hidden = false;
 }

@@ -11,10 +11,17 @@
 const STORAGE_KEYS = {
   theme: "gezi-rehberi-tema",
   favorites: "gezi-rehberi-favoriler",
+  visited: "gezi-rehberi-gidilenler",
   contactDraft: "gezi-rehberi-form-taslagi",
 };
 
 const DATA_URL = "data/data.json";
+
+// data.json'daki "side" değerlerinin ekranda görünen adları
+const SIDE_NAMES = {
+  avrupa: "Avrupa Yakası",
+  anadolu: "Anadolu Yakası",
+};
 
 /* ---------- Tema: açık veya koyu ---------- */
 
@@ -120,7 +127,7 @@ function setupMobileMenu() {
 
   // Ekran genişleyip masaüstü görünümüne geçince menüyü sıfırla
   window.addEventListener("resize", () => {
-    if (window.innerWidth >= 768) closeMenu();
+    if (window.innerWidth >= 992) closeMenu();
   });
 }
 
@@ -256,9 +263,55 @@ function updateFavoriteButton(button, placeName, active) {
   );
 }
 
+/* ---------- Gidilen yerler (localStorage) ---------- */
+
+function getVisitedIds() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.visited));
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
+}
+
+function isVisited(placeId) {
+  return getVisitedIds().includes(placeId);
+}
+
+// "Gittim" işaretini koyar veya kaldırır; yeni durumu (true = gidildi) döndürür
+function toggleVisited(placeId) {
+  const visitedIds = getVisitedIds();
+  const nowVisited = !visitedIds.includes(placeId);
+  const newIds = nowVisited
+    ? [...visitedIds, placeId]
+    : visitedIds.filter((id) => id !== placeId);
+  localStorage.setItem(STORAGE_KEYS.visited, JSON.stringify(newIds));
+  return nowVisited;
+}
+
+function createVisitedButton(place, onVisitedChange) {
+  const button = createIconText("button", "check", "Gittim");
+  button.type = "button";
+  button.className = "visited-button";
+  button.setAttribute("aria-label", `${place.name}: gittim`);
+
+  const showState = (visited) => {
+    button.classList.toggle("is-active", visited);
+    button.setAttribute("aria-pressed", String(visited));
+  };
+  showState(isVisited(place.id));
+
+  button.addEventListener("click", () => {
+    const nowVisited = toggleVisited(place.id);
+    showState(nowVisited);
+    if (onVisitedChange) onVisitedChange(place, nowVisited);
+  });
+  return button;
+}
+
 /* ---------- Mekan kartı (createElement ile dinamik oluşturma) ---------- */
 
-function createPlaceCard(place, onFavoriteChange) {
+function createPlaceCard(place, { onFavoriteChange, onVisitedChange } = {}) {
   const card = document.createElement("article");
   card.className = "card";
   // Liste yeniden sıralanırken tarayıcının kartı tanıması için benzersiz ad (bkz. places.js)
@@ -285,7 +338,7 @@ function createPlaceCard(place, onFavoriteChange) {
   const meta = document.createElement("p");
   meta.className = "card-meta";
   meta.append(
-    createIconText("span", "pin", place.district),
+    createIconText("span", "pin", `${place.district}, ${SIDE_NAMES[place.side]}`),
     createIconText("span", "clock", place.duration)
   );
 
@@ -306,7 +359,7 @@ function createPlaceCard(place, onFavoriteChange) {
     if (onFavoriteChange) onFavoriteChange(place, nowFavorite);
   });
 
-  body.append(title, meta, summary);
+  body.append(title, meta, summary, createVisitedButton(place, onVisitedChange));
   card.append(image, body, favoriteButton);
   return card;
 }

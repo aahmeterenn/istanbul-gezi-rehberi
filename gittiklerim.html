@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Önceden gittiğiniz İstanbul mekanları ve henüz görmedikleriniz.">
+  <title>Gittiklerim | İstanbul Gezi Rehberi</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/visited.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="36" height="36">
+        <span>İstanbul Rehberi</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menüyü aç">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="mekanlar.html">Gezilecek Yerler</a></li>
+          <li><a class="nav-link" href="favoriler.html">Favorilerim <span class="fav-badge" id="favBadge" hidden>0</span></a></li>
+          <li><a class="nav-link" href="gittiklerim.html" aria-current="page">Gittiklerim</a></li>
+          <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="img/icons.svg#sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="img/icons.svg#moon"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Önceden gittikleriniz</h1>
+        <p>Bir yere gittiğinizde "Gittim" düğmesine basın. Gittikleriniz burada toplanır, sıradaki gezide farklı bir yer seçersiniz.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-label="Gittiğiniz mekanlar">
+      <div class="visited-summary" id="visitedSummary" hidden>
+        <div>
+          <p class="visited-count" id="visitedCount" aria-live="polite"></p>
+          <progress class="visited-progress" id="visitedProgress" value="0" max="1" aria-labelledby="visitedCount"></progress>
+          <p class="visited-sides" id="visitedSides"></p>
+        </div>
+        <a class="btn btn-primary" href="mekanlar.html?gidilmeyen=1">Gitmediğim yerleri göster</a>
+      </div>
+      <div class="status" id="visitedStatus" aria-live="polite"></div>
+      <div class="card-grid" id="visitedGrid">
+        <!-- Kartlar JavaScript ile oluşturulur -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 İstanbul Gezi Rehberi</p>
+      <ul class="footer-links">
+        <li><a href="mekanlar.html">Gezilecek Yerler</a></li>
+        <li><a href="favoriler.html">Favorilerim</a></li>
+        <li><a href="gittiklerim.html">Gittiklerim</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

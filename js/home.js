@@ -216,6 +216,12 @@ async function loadFeaturedPlaces() {
 
   try {
     const data = await loadGuideData();
+    // Yaka kartlarındaki "... yer" sayıları
+    document.querySelectorAll(".side-count").forEach((label) => {
+      const count = data.places.filter((place) => place.side === label.dataset.side).length;
+      label.textContent = `${count} yer`;
+    });
+
     const featuredPlaces = data.places.filter((place) => place.featured);
     clearStatus(status);
     featuredPlaces.forEach((place) => {

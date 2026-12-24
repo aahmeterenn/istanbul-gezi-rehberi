@@ -44,8 +44,10 @@ function renderFavorites() {
   clearStatus(document.getElementById("favStatus"));
   favoritePlaces.forEach((place) => {
     // Favoriden çıkarılan kart listeden kaldırılır
-    const card = createPlaceCard(place, (changedPlace, nowFavorite) => {
-      if (!nowFavorite) rearrangeCards(grid, renderFavorites);
+    const card = createPlaceCard(place, {
+      onFavoriteChange: (changedPlace, nowFavorite) => {
+        if (!nowFavorite) rearrangeCards(grid, renderFavorites);
+      },
     });
     grid.append(card);
   });
