@@ -1,6 +1,6 @@
 /* =========================================================
    common.js - tüm sayfalarda ortak kullanılan kodlar
-   - Tema seçenekleri (açık / koyu / cihaz): localStorage + classList
+   - Açık / koyu tema: localStorage + classList
    - Mobil menü aç/kapat: classList
    - data.json verisini fetch + async/await ile çekme
    - Favoriler: localStorage
@@ -16,61 +16,56 @@ const STORAGE_KEYS = {
 
 const DATA_URL = "data/data.json";
 
-/* ---------- Tema: açık, koyu veya cihazın ayarı ---------- */
+/* ---------- Tema: açık veya koyu ---------- */
 
 const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function getThemeChoice() {
-  const saved = localStorage.getItem(STORAGE_KEYS.theme);
-  return saved === "light" || saved === "dark" ? saved : "system";
+// Kullanıcı henüz seçim yapmadıysa cihazın teması kullanılır
+function shouldUseDarkTheme() {
+  const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+  if (savedTheme === "dark") return true;
+  if (savedTheme === "light") return false;
+  return darkSchemeQuery.matches;
 }
 
 function applyTheme() {
-  const choice = getThemeChoice();
-  const isDark = choice === "dark" || (choice === "system" && darkSchemeQuery.matches);
+  const isDark = shouldUseDarkTheme();
   document.documentElement.classList.toggle("dark", isDark);
 
-  document.querySelectorAll(".theme-option").forEach((option) => {
-    const isActive = option.dataset.themeChoice === choice;
-    option.classList.toggle("is-active", isActive);
-    option.setAttribute("aria-pressed", String(isActive));
-  });
+  const themeButton = document.getElementById("themeToggle");
+  if (themeButton) {
+    const label = isDark ? "Açık temaya geç" : "Koyu temaya geç";
+    themeButton.setAttribute("aria-label", label);
+    themeButton.title = label;
+  }
 }
 
 // Sayfa çizilmeden önce kayıtlı temayı uygula (ekranın yanıp sönmesini önler).
 // Bu dosya <head> içinde defer olmadan yüklendiği için <html> etiketi zaten mevcuttur.
 applyTheme();
 
-// "Cihaz" seçiliyken işletim sisteminin teması değişirse siteyi de güncelle
+// Kullanıcı seçim yapmadıysa, cihazın teması değişince siteyi de güncelle
 darkSchemeQuery.addEventListener("change", applyTheme);
 
-// Yeni temayı, basılan butonun ortasından büyüyen bir daireyle gösterir.
-// View Transitions desteklenmiyorsa tema animasyonsuz değişir.
-function changeTheme(choice, button) {
-  localStorage.setItem(STORAGE_KEYS.theme, choice);
+// Kayıtlı temayı tersine çevirir; renk geçişini CSS yapar (.theme-changing)
+let themeTimer = null;
 
-  if (!document.startViewTransition || reducedMotionQuery.matches) {
-    applyTheme();
-    return;
-  }
-
+function toggleTheme() {
   const root = document.documentElement;
-  const { left, top, width, height } = button.getBoundingClientRect();
-  root.style.setProperty("--reveal-x", `${left + width / 2}px`);
-  root.style.setProperty("--reveal-y", `${top + height / 2}px`);
-  root.classList.add("theme-changing");
+  localStorage.setItem(STORAGE_KEYS.theme, shouldUseDarkTheme() ? "light" : "dark");
 
-  const transition = document.startViewTransition(applyTheme);
-  transition.ready.catch(() => {}); // sekme gizliyse animasyon atlanır, tema yine değişir
-  transition.finished.finally(() => root.classList.remove("theme-changing"));
+  root.classList.add("theme-changing");
+  applyTheme();
+  clearTimeout(themeTimer);
+  themeTimer = setTimeout(() => root.classList.remove("theme-changing"), 500);
 }
 
-function setupThemeSwitch() {
+function setupThemeToggle() {
+  const themeButton = document.getElementById("themeToggle");
+  if (!themeButton) return;
   applyTheme();
-  document.querySelectorAll(".theme-option").forEach((option) => {
-    option.addEventListener("click", () => changeTheme(option.dataset.themeChoice, option));
-  });
+  themeButton.addEventListener("click", toggleTheme);
 }
 
 /* ---------- İkonlar (img/icons.svg) ---------- */
@@ -338,7 +333,7 @@ function rearrangeCards(grid, render) {
 /* ---------- Sayfa açılışı ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  setupThemeSwitch();
+  setupThemeToggle();
   setupMobileMenu();
   updateFavoriteBadge();
 });

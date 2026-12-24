@@ -37,8 +37,8 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 ## Tasarım ve animasyonlar
 
 - **Renkler ve yazı:** İznik çinisi (kobalt, turkuaz, mercan) ve Boğaz vapurunun sarı bacası; başlıklar iskele tabelaları gibi dar ve kalın.
-- **Tema:** Menüde üç seçenek var: açık, koyu ve cihazın teması. Tercih localStorage'da saklanır (`js/common.js` 50).
-- **Animasyonlar:** Vapur açılışta Boğaz'ı geçer; tema değişince güneş batıp ay doğar ve yeni tema basılan butondan yayılır; filtre değişince kartlar yeni yerlerine kayar (`rearrangeCards`, `js/common.js` 322); üzerine gelinen kart kemer biçimini alır.
+- **Tema:** Menünün yanındaki tek buton açık ve koyu tema arasında geçiş yapar. İlk ziyarette cihazın teması kullanılır, sonra seçim localStorage'da saklanır (`toggleTheme`, `js/common.js` 54).
+- **Animasyonlar:** Vapur açılışta Boğaz'ı geçer; tema değişince güneş batıp ay doğar, pencereler yanar ve renkler yumuşakça geçer; filtre değişince kartlar yeni yerlerine kayar (`rearrangeCards`, `js/common.js` 317); üzerine gelinen kart kemer biçimini alır.
 - Geçişlerin bir kısmı tarayıcının View Transitions özelliğini kullanır; desteklemeyen tarayıcıda site animasyonsuz çalışmaya devam eder.
 
 ## Gereksinimlerin karşılandığı yerler
@@ -49,10 +49,10 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|---|
 | En az 3 ayrı sayfa | 5 sayfa: `index.html`, `mekanlar.html`, `mekan.html`, `favoriler.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (ör. `index.html`, 30. satır); aktif sayfa `aria-current="page"` ile işaretli |
-| Anlamsal etiketler | `header` (`index.html` 19), `nav` (30), `main` (46), `section` (47), `article` (148), `footer` (169) |
+| Anlamsal etiketler | `header` (`index.html` 19), `nav` (30), `main` (45), `section` (46), `article` (147), `footer` (168) |
 | meta viewport | Tüm sayfalarda 5. satır |
-| Doğrulama nitelikli form | `iletisim.html` 64. satır: `required`, `minlength="3"` (67), `type="email"` (72), `minlength="20" maxlength="500"` (88) |
-| Anlamlı `alt` metni | `index.html` 146 (vapur çizimi); kart görsellerinin alt metni JS ile mekan adından üretilir (`js/common.js` 275); satır içi Boğaz çizimi `role="img"` ve `aria-label` taşır (`index.html` 67) |
+| Doğrulama nitelikli form | `iletisim.html` 63. satır: `required`, `minlength="3"` (66), `type="email"` (71), `minlength="20" maxlength="500"` (87) |
+| Anlamlı `alt` metni | `index.html` 145 (vapur çizimi); kart görsellerinin alt metni JS ile mekan adından üretilir (`js/common.js` 270); satır içi Boğaz çizimi `role="img"` ve `aria-label` taşır (`index.html` 66) |
 
 ### CSS (`css/style.css`)
 
@@ -60,31 +60,31 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve veya k�
 |---|---|
 | Tek harici stil dosyası | `css/style.css` (tüm sayfalar bunu kullanır) |
 | CSS değişkenleri (`:root`) | 10. satır; koyu tema değişkenleri `.dark` 52. satır |
-| Flexbox | `.header-inner` 283, `.menu-toggle` 303, `.card` 632, `.footer-inner` 1263 vb. |
-| CSS Grid | `.card-grid` 626, `.weather-layout` 778, `.forecast-day` 863; ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
-| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 1429, `(min-width: 768px)` 1456, `(min-width: 992px)` 1488 |
-| Mobilde açılıp kapanan menü | `.main-nav.is-open` 361 (hamburger butonu `.menu-toggle` 303) |
-| Geçiş / animasyon | `transition` (ör. `.btn` 222), vapurun Boğaz'ı geçişi `@keyframes ferry-cross` 1317, `heart-pop` 1341, `arch-open` 1353, tema geçişi `theme-reveal` 1401 |
-| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 234, `.nav-link:hover` 387, `input:focus` 1005, `:focus-visible` 188 |
-| Hareket azaltma tercihi | `@media (prefers-reduced-motion: reduce)` 1411 |
+| Flexbox | `.header-inner` 283, `.menu-toggle` 303, `.card` 649, `.footer-inner` 1280 vb. |
+| CSS Grid | `.card-grid` 643, `.weather-layout` 795, `.forecast-day` 880; ayrıca `.tips-grid`, `.filter-bar`, `.detail`, `.contact-layout` |
+| Medya sorguları (telefon / tablet / masaüstü) | Mobil öncelikli; `@media (min-width: 600px)` 1438, `(min-width: 768px)` 1465, `(min-width: 992px)` 1501 |
+| Mobilde açılıp kapanan menü | `.main-nav.is-open` 362 (hamburger butonu `.menu-toggle` 303) |
+| Geçiş / animasyon | `transition` (ör. `.btn` 222), vapurun Boğaz'ı geçişi `@keyframes ferry-cross` 1334, `heart-pop` 1358, `arch-open` 1370, tema geçişi `.theme-changing` 1410 |
+| `:hover` ve `:focus` | `.btn-primary:hover, .btn-primary:focus` 234, `.nav-link:hover` 388, `input:focus` 1022, `:focus-visible` 188 |
+| Hareket azaltma tercihi | `@media (prefers-reduced-motion: reduce)` 1420 |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js, satır içi olay yok | `js/` klasörü; HTML'de hiç `onclick` vb. yok |
-| `addEventListener` ile en az 3 farklı olay | `click` (`js/common.js` 72, 111), `keydown` (`js/common.js` 119), `resize`, `DOMContentLoaded`, `input` (`js/places.js` 140, `js/contact.js` 125), `change` (`js/places.js` 146), `submit` (`js/places.js` 152, `js/contact.js` 142), `focusout` |
-| Diziden/JSON'dan `createElement` ile dinamik öğe | `createPlaceCard` (`js/common.js` 266); kategori butonları (`createCategoryChip`, `js/places.js` 93); 7 günlük tahmin satırları (`createForecastItem`, `js/home.js` 132) |
+| `addEventListener` ile en az 3 farklı olay | `click` (`js/common.js` 68, 106), `keydown` (`js/common.js` 114), `resize`, `DOMContentLoaded`, `input` (`js/places.js` 140, `js/contact.js` 125), `change` (`js/places.js` 146), `submit` (`js/places.js` 152, `js/contact.js` 142), `focusout` |
+| Diziden/JSON'dan `createElement` ile dinamik öğe | `createPlaceCard` (`js/common.js` 261); kategori butonları (`createCategoryChip`, `js/places.js` 93); 7 günlük tahmin satırları (`createForecastItem`, `js/home.js` 132) |
 | Arama veya filtreleme | `getVisiblePlaces` (`js/places.js` 20): metin arama + kategori filtresi + sıralama; ana sayfadaki arama kutusu `?ara=` ile buraya bağlanır (136) |
-| `classList` ile görünüm değiştirme | Açık / koyu / cihaz teması (`applyTheme`, `js/common.js` 32), mobil menü (112), aktif kategori, favori butonu, hatalı form alanı |
+| `classList` ile görünüm değiştirme | Açık / koyu tema (`applyTheme`, `js/common.js` 34), mobil menü (107), aktif kategori, favori butonu, hatalı form alanı |
 
 ### JavaScript: veri
 
 | Gereksinim | Nerede |
 |---|---|
-| `fetch` + `async/await` | `loadGuideData` (`js/common.js` 136, `fetch` 139) → `data/data.json`; `loadWeather` (`js/home.js` 190, `fetch` 199) → Open-Meteo API |
-| Yükleniyor ve hata durumu | `showLoading` (`js/common.js` 154), `showError` (168, "Tekrar dene" butonlu); kullanım: `js/home.js` 207 |
-| `localStorage` | Tema tercihi (`js/common.js` 51), favoriler (`js/common.js` 219), form taslağı (`js/contact.js` 63, 73) |
+| `fetch` + `async/await` | `loadGuideData` (`js/common.js` 131, `fetch` 134) → `data/data.json`; `loadWeather` (`js/home.js` 190, `fetch` 199) → Open-Meteo API |
+| Yükleniyor ve hata durumu | `showLoading` (`js/common.js` 149), `showError` (163, "Tekrar dene" butonlu); kullanım: `js/home.js` 207 |
+| `localStorage` | Tema tercihi (`js/common.js` 56), favoriler (`js/common.js` 214), form taslağı (`js/contact.js` 63, 73) |
 
 ### JavaScript: form (`js/contact.js`)
 

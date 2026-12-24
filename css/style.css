@@ -307,6 +307,7 @@ a {
   gap: 5px;
   width: 44px;
   height: 44px;
+  order: 1;
   padding: 10px;
   border: none;
   border-radius: var(--radius-small);
@@ -408,37 +409,53 @@ a {
   text-align: center;
 }
 
-/* Tema seçimi: açık / koyu / cihaz */
-.theme-switch {
-  display: flex;
-  align-self: flex-start;
-  padding: 3px;
-  border-radius: 999px;
-  background-color: var(--color-tint);
-}
-
-.theme-option {
+/* Tema butonu: açık temada ay, koyu temada güneş görünür */
+.theme-toggle {
+  position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 40px;
+  width: 38px;
   height: 38px;
+  margin-left: auto;
   padding: 0;
   border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-muted);
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
-}
-
-.theme-option:hover,
-.theme-option:focus {
+  border-radius: 50%;
+  background-color: var(--color-tint);
   color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition);
 }
 
-.theme-option.is-active {
-  background-color: var(--color-surface);
-  color: var(--color-primary);
+.theme-toggle:hover,
+.theme-toggle:focus {
+  background-color: var(--color-border);
+}
+
+/* Tıklanabilir alan görünen daireden biraz geniştir, kenara basmak da yeter */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+/* İki ikon üst üste durur; tıklama her zaman butona gider */
+.theme-toggle .icon {
+  grid-area: 1 / 1;
+  pointer-events: none;
+  transition: transform 0.4s var(--ease-out), opacity var(--transition);
+}
+
+.theme-toggle .icon-sun,
+.dark .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.dark .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- 5. Ana sayfa girişi: Boğaz sahnesi ---------- */
@@ -1389,22 +1406,14 @@ textarea:focus {
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Tema değişince yeni tema, basılan butondan daire biçiminde yayılır */
-.theme-changing::view-transition-old(root) {
-  animation: none;
+/* Tema değişirken arka planlar ve Boğaz sahnesinin renkleri yumuşakça geçer */
+.theme-changing body,
+.theme-changing body *:not(.bosphorus *, .icon) {
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-.theme-changing::view-transition-new(root) {
-  animation: theme-reveal 0.6s ease-in-out both;
-}
-
-@keyframes theme-reveal {
-  from {
-    clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0));
-  }
-  to {
-    clip-path: circle(150vmax at var(--reveal-x, 100%) var(--reveal-y, 0));
-  }
+.theme-changing .bosphorus *:not(.scene-sun, .scene-moon, .scene-lights) {
+  transition: fill 0.4s ease, stroke 0.4s ease;
 }
 
 /* Hareket azaltmayı tercih eden kullanıcılar için animasyonları kapat */
@@ -1474,8 +1483,12 @@ textarea:focus {
     flex-direction: row;
   }
 
-  .theme-switch {
-    align-self: center;
+  .main-nav {
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    margin-left: 1rem;
   }
 
   .detail {
